@@ -1,0 +1,13 @@
+species_name,train,validation,test,unused
+Anas platyrhynchos,77,26,21,50
+Bombycilla cedrorum,23,23,16,4
+Branta canadensis,82,21,17,53
+Callipepla californica,21,8,11,14
+Cardinalis cardinalis,50,19,23,20
+Colaptes auratus,20,15,15,19
+Corvus brachyrhynchos,23,12,7,22
+Corvus corax,25,4,12,21
+Dryocopus pileatus,24,14,5,14
+Junco hyemalis,49,14,18,23
+Melospiza melodia,49,23,18,19
+Turdus migratorius,49,15,13,35

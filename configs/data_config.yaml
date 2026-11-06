@@ -1,0 +1,56 @@
+seed: 42
+source:
+  name: iNaturalist Open Data (AWS Registry of Open Data)
+  bucket_url: https://inaturalist-open-data.s3.amazonaws.com
+  snapshot_date: '2026-10-27'
+  tables:
+    observations:
+      key: observations.csv.gz
+      etag: 4539360677c8190d9aa12dbf6982ee72-27
+      size_bytes: 13697505636
+      prefix_bytes: 8000000
+      tsv_sha256: fc70d5fa6e2d3b5b31cc19bd6d4689a9369627324b29722bc45f6c467ea4dfef
+    photos:
+      key: photos.csv.gz
+      etag: 0007c10499cc52e1db57df77c5f5c1d8-41
+      size_bytes: 21101796668
+      prefix_bytes: 8000000
+      tsv_sha256: cd3bb7fa3e72c385c71484ed5d4dffddf9279a5b3a30f24013744c8d36748520
+    taxa:
+      key: taxa.csv.gz
+      etag: 0a6a162c57bb2f24ea4f00c76c20080d
+      size_bytes: 40184871
+      tsv_sha256: 6391efe2ef91c18dbe16e48ace75954c55dde6c8ce3f807f60c57578e86a58b2
+    observers:
+      key: observers.csv.gz
+      etag: 337d68b113b32248da88e2994c5e61be
+      size_bytes: 17834076
+      tsv_sha256: f63160cc73504f0da95f6b1619fb25aa5e2c8b40c7f75f2324098b133b874100
+  photo_url_template: https://inaturalist-open-data.s3.amazonaws.com/photos/{photo_id}/{size}.{extension}
+grid:
+  cell_deg: 1.0
+subset:
+  bounds:
+    latitude:
+    - 25
+    - 50
+    longitude:
+    - -125
+    - -66
+  dates:
+  - '2008-01-01'
+  - '2012-12-31'
+  min_observations: 50
+  min_observers: 20
+  min_years: 4
+  min_months: 8
+  min_cells: 15
+  max_observer_share: 0.25
+  species_count: 12
+  selection: six most frequent and six least frequent eligible species; tie by species_id
+  max_accuracy_m: 10000
+split:
+  seed: 193
+  block_degrees: 2
+  note: first seed in 0..1999 giving >=20 train, >=3 validation, >=5 test observations
+    per class; labels used for support only, no model scores

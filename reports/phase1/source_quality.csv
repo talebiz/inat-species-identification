@@ -1,0 +1,72 @@
+table,check_id,description,n_affected,n_total,pct,severity,proposed_decision
+observations,missing_observation_uuid,observation_uuid is missing,0,179797,0.0,warn,Investigate; report only.
+observations,missing_observer_id,observer_id is missing,0,179797,0.0,warn,Investigate; report only.
+observations,missing_latitude,latitude is missing,2599,179797,1.445519113222134,info,Keep for image-only experiments; exclude from location-based experiments.
+observations,missing_longitude,longitude is missing,2601,179797,1.4466314788344634,info,Keep for image-only experiments; exclude from location-based experiments.
+observations,missing_positional_accuracy,positional_accuracy is missing,82634,179797,45.959610004616316,info,Keep; treat missing as 'unknown accuracy' and flag it as a feature/filter later.
+observations,missing_taxon_id,taxon_id is missing,20,179797,0.011123656123294605,info,Exclude from labelled data (no species label).
+observations,missing_quality_grade,quality_grade is missing,0,179797,0.0,warn,Investigate; report only.
+observations,missing_observed_on,observed_on is missing,1171,179797,0.651290066018899,info,Keep for image-only experiments; exclude from time-based experiments.
+observations,missing_anomaly_score,anomaly_score is missing,32949,179797,18.325667280321696,info,"Keep; informational only (an iNaturalist model score), never used as a feature or label."
+observations,lat_out_of_range,"latitude outside [-90, 90]",0,179797,0.0,error,Treat coordinates as missing.
+observations,lon_out_of_range,"longitude outside [-180, 180]",0,179797,0.0,error,Treat coordinates as missing.
+observations,null_island,"coordinates exactly (0, 0)",0,179797,0.0,error,Treat coordinates as missing (typical placeholder).
+observations,coords_missing_any,latitude or longitude missing,2601,179797,1.4466314788344634,info,Exclude from location-based experiments only.
+observations,accuracy_negative,positional_accuracy < 0,0,179797,0.0,error,Treat accuracy as missing.
+observations,accuracy_gt_10km,positional_accuracy > 10 km (coarse location),15260,179797,8.487349622073783,info,Keep; flag as coarse. Decide a threshold before location experiments.
+observations,accuracy_gt_100km,positional_accuracy > 100 km,872,179797,0.48499140697564475,warn,Treat coordinates as unusable for location features.
+observations,date_missing,observed_on missing,1171,179797,0.651290066018899,info,Exclude from time-based experiments only.
+observations,date_unparseable,observed_on present but not a valid date,0,179797,0.0,error,Treat date as missing.
+observations,date_in_future,observed_on after the snapshot (2026-10-27),0,179797,0.0,error,Treat date as missing.
+observations,date_before_1900,observed_on before 1900-01-01,0,179797,0.0,warn,Treat date as missing (almost certainly an entry error for photographed records).
+observations,date_before_2000,observed_on before 2000-01-01 (pre-digital-camera era),1760,179797,0.9788817388499252,info,Keep; flag (scanned old photos are possible).
+observations,grade_research,quality_grade = research,151103,179797,84.04089055990923,info,Use as the label-quality filter for train/test labels.
+observations,grade_needs_id,quality_grade = needs_id,20731,179797,11.530225754601021,info,Do not use as labels (identification not confirmed).
+observations,grade_casual,quality_grade = casual,7963,179797,4.428883685489747,info,"Do not use as labels (captive/cultivated, missing data, or flagged)."
+observations,grade_other,"quality_grade not in {research, needs_id, casual}",0,179797,0.0,error,Investigate.
+observations,dup_observation_uuid,rows sharing an observation_uuid with another row,0,179797,0.0,error,Keep one row per uuid (they are the same observation).
+observations,dup_same_content,"rows identical to another row on observer, taxon, date and coordinates",2615,179797,1.4544180381207696,warn,"Keep (can be several individuals), but never split them across train and test."
+observations,taxon_not_in_taxa,taxon_id not found in the taxa table,0,179797,0.0,error,Exclude from labelled data.
+observations,taxon_inactive,taxon_id refers to an inactive (merged/split) taxon,4,179797,0.002224731224658921,warn,Map to the current species when the mapping is unambiguous; otherwise exclude.
+observations,taxon_coarser_than_species,"identified only above species level (genus, family, ...)",23525,179797,13.084200515025278,info,Exclude from species labels.
+observations,taxon_finer_than_species,"identified below species (subspecies, variety, ...)",7826,179797,4.352686641045179,info,Roll up to the parent species.
+observations,observer_not_in_observers,observer_id not found in the observers table,0,179797,0.0,warn,Keep; observer id is still usable as a grouping key.
+photos,missing_photo_uuid,photo_uuid is missing,0,183937,0.0,warn,Investigate; report only.
+photos,missing_photo_id,photo_id is missing,0,183937,0.0,warn,Investigate; report only.
+photos,missing_observation_uuid,observation_uuid is missing,0,183937,0.0,warn,Investigate; report only.
+photos,missing_observer_id,observer_id is missing,0,183937,0.0,warn,Investigate; report only.
+photos,missing_extension,extension is missing,0,183937,0.0,warn,Investigate; report only.
+photos,missing_license,license is missing,0,183937,0.0,warn,Investigate; report only.
+photos,missing_width,width is missing,18,183937,0.009785959323029081,warn,Investigate; report only.
+photos,missing_height,height is missing,18,183937,0.009785959323029081,warn,Investigate; report only.
+photos,missing_position,position is missing,0,183937,0.0,warn,Investigate; report only.
+photos,dims_nonpositive,width or height <= 0,0,183937,0.0,error,Exclude photo.
+photos,dims_missing,width or height missing,18,183937,0.009785959323029081,warn,Check the downloaded file; keep only if it decodes.
+photos,max_side_lt_500,longest side < 500 px (original is smaller than 'medium'),8806,183937,4.7875087665885605,info,Keep; flag (upsampling needed). Revisit if many.
+photos,max_side_lt_224,longest side < 224 px (too small for typical CNN input),319,183937,0.1734289457803487,warn,Exclude from image experiments.
+photos,aspect_gt_3,"aspect ratio > 3:1 (panoramas, strips)",166,183937,0.09024829153460152,info,Keep; flag (cropping may cut the subject).
+photos,ext_not_image,"extension not in ('jpg', 'jpeg', 'png')",6,183937,0.0032619864410096937,error,Exclude photo.
+photos,license_unknown,license missing or not a Creative Commons code,0,183937,0.0,error,Exclude photo (no usable license).
+photos,license_nd,"license forbids derivatives (CC-BY-ND, CC-BY-NC-ND)",18363,183937,9.983309502710167,warn,"Usable for analysis/training; never publish resized, cropped or augmented copies."
+photos,license_sa,"license is share-alike (CC-BY-SA, CC-BY-NC-SA)",23266,183937,12.648896089421921,info,"If a modified image is published, it must carry the same license."
+photos,license_noncommercial,license is non-commercial (NC),119931,183937,65.20221597612226,info,"Usable for this academic, non-commercial project; must not be used commercially."
+photos,license_requires_attribution,license requires attribution (any CC-BY*),176182,183937,95.78388252499497,info,Keep attribution (observer + license + photo URL) for every image we show or redistribute.
+photos,dup_photo_id,rows sharing a photo_id with another row,1371,183937,0.745363901770715,warn,Investigate: the same photo can be attached to several observations.
+photos,dup_position_in_obs,two photos with the same position in one observation,0,183937,0.0,info,Keep; position is only used to pick a 'first' photo.
+photos,photo_without_observation,photo whose observation_uuid is not in the observation table,0,183937,0.0,warn,"Exclude (no label, place or date)."
+photos,observer_mismatch,photo observer_id differs from its observation's observer_id,1,183937,0.0005436644068349489,warn,Use the observation's observer for grouping.
+observations,observation_without_photo,observation with no row in the photo table,45473,179797,25.291300744728776,warn,Exclude from image experiments; keep for metadata-only analysis.
+taxa,missing_taxon_id,taxon_id is missing,0,1675070,0.0,info,Exclude from labelled data (no species label).
+taxa,missing_ancestry,ancestry is missing,11656,1675070,0.6958515166530354,warn,Investigate; report only.
+taxa,missing_rank_level,rank_level is missing,32,1675070,0.0019103679249225405,warn,Investigate; report only.
+taxa,missing_rank,rank is missing,0,1675070,0.0,warn,Investigate; report only.
+taxa,missing_name,name is missing,0,1675070,0.0,info,Keep; display name is optional and is never used in analysis.
+taxa,missing_active,active is missing,0,1675070,0.0,warn,Investigate; report only.
+taxa,inactive,"inactive taxon (merged, split or deprecated)",236162,1675070,14.098634683923656,info,Keep the table; map observations of inactive taxa where possible.
+taxa,rank_level_missing,rank_level missing,32,1675070,0.0019103679249225405,warn,Investigate.
+taxa,dup_taxon_id,rows sharing a taxon_id,0,1675070,0.0,error,Investigate.
+taxa,dup_active_species_name,active species sharing a scientific name with another active species,256,1675070,0.015282943399380324,warn,"Always identify species by taxon_id, never by name."
+observers,missing_observer_id,observer_id is missing,0,1414260,0.0,warn,Investigate; report only.
+observers,missing_login,login is missing,0,1414260,0.0,warn,Investigate; report only.
+observers,missing_name,name is missing,1011709,1414260,71.53628045762449,info,Keep; display name is optional and is never used in analysis.
+observers,dup_observer_id,rows sharing an observer_id,0,1414260,0.0,error,Investigate.

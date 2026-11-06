@@ -1,0 +1,13 @@
+photo_id,observation_uuid,species_id,species_name,extension,license,attribution,url
+286,2023ed4f-ff01-4cc3-8a56-6438c016a28d,9100,Melospiza melodia,jpg,CC-BY-NC-SA,Minette Layne-Worthey,https://inaturalist-open-data.s3.amazonaws.com/photos/286/medium.jpg
+345,29e8c107-e7f5-4364-86be-a69adecdcfc3,7428,Bombycilla cedrorum,jpg,CC-BY-NC-SA,Minette Layne-Worthey,https://inaturalist-open-data.s3.amazonaws.com/photos/345/medium.jpg
+441,a11e8391-6b8e-45c2-94be-074d979e9b29,18236,Colaptes auratus,jpg,CC-BY-NC-SA,Minette Layne-Worthey,https://inaturalist-open-data.s3.amazonaws.com/photos/441/medium.jpg
+596,7eee7060-f5db-4734-a2f7-dacfc9b8c30a,1409,Callipepla californica,jpg,CC-BY,Ken-ichi Ueda,https://inaturalist-open-data.s3.amazonaws.com/photos/596/medium.jpg
+950,19dd5fba-359b-4b2c-9631-75994711e8fe,8021,Corvus brachyrhynchos,jpg,CC-BY-NC,Anita,https://inaturalist-open-data.s3.amazonaws.com/photos/950/medium.jpg
+1050,8dcc6c13-d9f2-4c78-a974-dbb872f76987,9083,Cardinalis cardinalis,jpg,CC-BY,Ken-ichi Ueda,https://inaturalist-open-data.s3.amazonaws.com/photos/1050/medium.jpg
+2812,f38f84a6-dbeb-431e-aedc-1564a13804a1,8010,Corvus corax,jpg,CC-BY-NC,flapack,https://inaturalist-open-data.s3.amazonaws.com/photos/2812/medium.jpg
+3933,81bca369-c935-40a5-90bb-a1f8787e0e9e,7089,Branta canadensis,jpg,CC-BY,drew_avery,https://inaturalist-open-data.s3.amazonaws.com/photos/3933/medium.jpg
+12598,5e1be9c1-c2c8-4a37-8da2-105e1781614f,12727,Turdus migratorius,jpg,CC-BY-NC,Kelly,https://inaturalist-open-data.s3.amazonaws.com/photos/12598/medium.jpg
+12733,9693ebdd-a723-4024-b042-ab2cf4b8a278,10094,Junco hyemalis,jpg,CC-BY-NC,flapack,https://inaturalist-open-data.s3.amazonaws.com/photos/12733/medium.jpg
+23190,d9524ec7-58ad-4760-97af-38ca9981a434,6930,Anas platyrhynchos,jpg,CC-BY,Don Loarie,https://inaturalist-open-data.s3.amazonaws.com/photos/23190/medium.jpg
+40643,598c984e-eb50-4b2c-a61c-bde0483fe603,17855,Dryocopus pileatus,jpg,CC0,Emily Heaton,https://inaturalist-open-data.s3.amazonaws.com/photos/40643/medium.jpg

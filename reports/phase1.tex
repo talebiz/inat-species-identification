@@ -1,0 +1,784 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% کامپایل از پوشهٔ reports با XeLaTeX انجام شود.
+% قلم‌ها از پوشهٔ fonts و تصاویر از پوشهٔ data/samples خوانده می‌شوند.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=20mm,headheight=14pt]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+% بستهٔ فارسی‌نویسی پس از دیگر بسته‌ها بارگذاری می‌شود.
+\usepackage{xepersian}
+\settextfont[Path=fonts/,BoldFont=Vazirmatn-Bold.ttf]{Vazirmatn-Regular.ttf}
+\setlatintextfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]{lmroman10-regular.otf}
+\setmonofont{lmmono10-regular.otf}
+\definecolor{mainblue}{HTML}{427B94}
+\definecolor{softblue}{HTML}{DFEAF0}
+\definecolor{westcolor}{HTML}{427B94}
+\definecolor{centralcolor}{HTML}{D99A42}
+\definecolor{eastcolor}{HTML}{6B9A70}
+\newcommand{\tech}[1]{\lr{\texttt{\detokenize{#1}}}}
+\newcommand{\species}[1]{\lr{\textit{#1}}}
+\newcommand{\newpart}[1]{\clearpage\section*{#1}}
+\newcommand{\captext}[1]{\par\smallskip{\small #1}\par\medskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\baselinestretch}{1.18}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={شناسایی گونه‌های پرندگان ـ گزارش فاز اول},pdfauthor={}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries شناسایی گونه‌های پرندگان}\\[3mm]
+{\Large با تصویر، مکان و فصل}\\[4mm]
+{\large پروژهٔ درس تحلیل داده، مسیر «ج»}\\[2mm]
+فاز اول: تعریف مسئله، شناخت داده و تحلیل اکتشافی
+\end{center}
+
+\section*{۱. مسئله، منبع و دامنهٔ مطالعه}
+تصمیم مورد بررسی این است که آیا یک سامانهٔ کوچک شناسایی گونه از روی عکس باید مکان و فصل مشاهده را نیز دریافت کند. پرسش اصلی، میزان بهبود میانگین کلان امتیاز اف‌یک پس از افزودن فراداده، در مشاهده‌گران و بلوک‌های مکانیِ کنارگذاشته‌شده از آموزش است. مکان و فصل می‌توانند زمینهٔ مفیدی فراهم کنند، اما احتمال اتکای مدل به میان‌برهای نمونه‌گیری نیز وجود دارد.
+
+\subsection*{سه پرسش پیشنهادی}
+\begin{enumerate}
+\item \textbf{پرسش اصلی منتخب:} آیا ترکیب تصویر، مکان و فصل، شناسایی گونه را در بلوک‌ها و مشاهده‌گران جدید بهتر می‌کند؟
+\item مکان و فصل به‌تنهایی چه توان پیش‌بینی‌ای دارند و کدام گونه‌ها بیشتر با منطقه یا ماه خاص همراه‌اند؟
+\item خطا و عدم‌قطعیت میان گونه‌های پرتکرار و کم‌تکرارتر چه تفاوتی دارند؟
+\end{enumerate}
+پرسش اول مستقیماً به تصمیم طراحی سامانه مربوط است. دو پرسش دیگر برای تفسیر نتیجهٔ اصلی به کار می‌روند. فاز اول امکان اجرای مطالعه را بررسی می‌کند و سنجش بهبود پیش‌بینی در مرحلهٔ مدل‌سازی انجام خواهد شد.
+
+\subsection*{منشأ داده}
+داده‌های آی‌نچرالیست از ثبت‌های داوطلبانهٔ کاربران به دست آمده‌اند. منبع این مطالعه، خروجی رسمی و عمومی آمازون به تاریخ میلادی \lr{2026-10-27} است. از دو جدول بزرگ مشاهدات و عکس‌ها، نخستین هشت میلیون بایت فشرده دریافت شده و دو جدول کوچک رده‌بندی و مشاهده‌گران به‌طور کامل خوانده شده‌اند. چکیدهٔ محتوای سطرهای کامل در تنظیمات ثبت شده است.
+
+\subsection*{محدوده و دلیل انتخاب}
+مطالعه شامل ۱۲ گونهٔ پرنده در سال‌های میلادی ۲۰۰۸ تا ۲۰۱۲ است. مستطیل جغرافیایی از عرض ۲۵ تا ۵۰ درجهٔ شمالی و طول ۶۶ تا ۱۲۵ درجهٔ غربی، بخش‌هایی از آمریکا، کانادا و مکزیک را در بر می‌گیرد. داده‌های قدیمی با رده‌بندیِ موجود در خروجی سال ۲۰۲۶ برچسب خورده‌اند.
+این بخش محدود، اطلاعات متصلِ عکس، تاریخ، مکان و مشاهده‌گر را با هزینهٔ محاسباتی کم فراهم می‌کند. معیارهای پوشش، گونه‌هایی با مشاهده در چند سال و چند مکان را نگه می‌دارند و انتخاب دو انتهای فراوانی، مقایسهٔ کلاس‌ها را ممکن می‌کند.
+
+\textbf{نمونه تاریخی و غیرتصادفی است.} ترتیب خروجی، مشارکت‌کنندگان اولیه را بیشتر نمایان می‌کند. نتیجه‌های بعدی باید به همین گونه‌ها، محدوده و روش گردآوری محدود شوند. این داده برای برآورد جمعیت پرندگان یا استنتاج روند بوم‌شناختی کافی نیست.
+
+مستندات منبع در \href{https://github.com/inaturalist/inaturalist-open-data/tree/main/Metadata}{صفحهٔ رسمی فرادادهٔ آی‌نچرالیست} و تعریف کامل مطالعه در فایل \tech{PROJECT_CARD.md} آمده است.
+
+\newpart{۲. ساختار داده و زیرمجموعهٔ ثابت}
+واحد تحلیل و پیش‌بینی، «مشاهده» است. هر مشاهده با شناسهٔ \tech{observation_uuid} مشخص می‌شود. هر مشاهده‌گر می‌تواند چند مشاهده و هر مشاهده چند عکس داشته باشد. اتصال رده‌بندی با \tech{taxon_id} و اتصال مشاهده‌گر با \tech{observer_id} انجام می‌شود. شناسهٔ عکس، رکورد تصویری را مشخص می‌کند.
+
+\begin{center}
+\begin{tabular}{r r r r}
+\toprule
+جدول منبع & شمار سطرها & شمار ستون‌ها & خطای خواندن \\
+\midrule
+مشاهدات & ۱۷۹۷۹۷ & ۹ & ۰ \\
+عکس‌ها & ۱۸۳۹۳۷ & ۹ & ۰ \\
+رده‌بندی & ۱۶۷۵۰۷۰ & ۶ & ۰ \\
+مشاهده‌گران & ۱۴۱۴۲۶۰ & ۳ & ۰ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+شناسه‌های یکتا، تاریخ و کدهای دسته‌ای ابتدا به‌صورت متن خوانده می‌شوند. شناسه‌های عددی از نوع صحیح، مختصات و دقت مکانی از نوع عددی و وضعیت فعال‌بودن از نوع منطقی‌اند. متن‌بودن اولیهٔ تاریخ، شمارش تاریخ‌های نامعتبر را ممکن می‌کند. جزئیات ستون‌ها و نوع آن‌ها در \tech{schema.csv} قرار دارد. دو جدول نخست جزئی و دو جدول مرجع کامل‌اند.
+
+زیرمجموعهٔ نهایی شامل \textbf{۱۱۵۶ مشاهده، ۱۴۶۷ رکورد عکس، ۱۲۹ مشاهده‌گر و ۱۹ ردهٔ منبع} است که به ۱۲ گونه تبدیل شده‌اند. میانهٔ تعداد عکس‌های موجود برای هر مشاهده ۱، میانگین ۱٫۲۷، انحراف معیار ۰٫۷۹ و دامنه ۱ تا ۹ است. تعداد ۱۸۱ مشاهده بیش از یک عکس دارند. ممکن است عکس‌های دیگری خارج از بخش دریافت‌شده موجود باشند.
+
+\begin{center}
+\small
+\begin{tabular}{r r r r}
+\toprule
+گونه & مشاهده & مشاهده‌گر & سلول یک‌درجه‌ای \\
+\midrule
+\species{Anas platyrhynchos} & ۱۷۴ & ۶۲ & ۶۲ \\
+\species{Branta canadensis} & ۱۷۳ & ۶۱ & ۷۰ \\
+\species{Cardinalis cardinalis} & ۱۱۲ & ۲۷ & ۴۴ \\
+\species{Turdus migratorius} & ۱۱۲ & ۴۷ & ۶۳ \\
+\species{Melospiza melodia} & ۱۰۹ & ۳۲ & ۳۹ \\
+\species{Junco hyemalis} & ۱۰۴ & ۳۹ & ۵۳ \\
+\species{Colaptes auratus} & ۶۹ & ۳۲ & ۳۷ \\
+\species{Bombycilla cedrorum} & ۶۶ & ۳۰ & ۳۶ \\
+\species{Corvus brachyrhynchos} & ۶۴ & ۳۸ & ۳۵ \\
+\species{Corvus corax} & ۶۲ & ۳۱ & ۲۶ \\
+\species{Dryocopus pileatus} & ۵۷ & ۲۷ & ۳۰ \\
+\species{Callipepla californica} & ۵۴ & ۲۸ & ۲۰ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+شرایط مشاهده شامل کیفیت پژوهشی، گونهٔ فعال، مشاهده‌گر مشخص، تاریخ و مختصات معتبر در محدوده، دقت معلومِ حداکثر ۱۰ کیلومتر یا دقت نامشخص، و دست‌کم یک عکس معتبر است. عکس باید شناسهٔ یکتای موجود، پسوند تصویری، ابعاد مثبت، ضلع بزرگ‌تر حداقل ۲۲۴ پیکسل و مجوز مجاز داشته باشد. عکس‌های دارای مجوز منع آثار اقتباسی کنار گذاشته شده‌اند.
+
+هر گونه باید دست‌کم ۵۰ مشاهده، ۲۰ مشاهده‌گر، ۴ سال، ۸ ماه و ۱۵ سلول مکانی داشته باشد. سهم یک مشاهده‌گر از هر گونه حداکثر ۲۵ درصد است. شش گونهٔ پرتکرار و شش گونهٔ کم‌تکرارترِ واجد شرایط انتخاب شده‌اند. قواعد انتخاب پیش از مدل‌سازی ثابت شده‌اند.
+
+\newpart{۳. کیفیت داده و تصمیم‌های اولیه}
+مخرج شمارش‌های زیر، بسته به سطر، جدول منبع یا زیرمجموعهٔ نهایی است. تمام کنترل‌ها، از جمله موارد صفر و تصمیم پیشنهادی، در فایل‌های \tech{source_quality.csv} و \tech{subset_quality.csv} ذخیره شده‌اند. خواندن هر چهار جدول با نوع ستون مشخص، صفر سطر ردشده داشت.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{6.4cm} p{3.0cm} p{5.0cm}}
+\toprule
+مسئله و مخرج شمارش & تعداد و درصد & تصمیم اولیه \\
+\midrule
+مختصات گمشده در مشاهدات منبع & ۲۶۰۱؛ ۱٫۴۵٪ & حذف از زیرمجموعهٔ چندوجهی \\
+تاریخ گمشده در مشاهدات منبع & ۱۱۷۱؛ ۰٫۶۵٪ & حذف از زیرمجموعهٔ دارای تاریخ \\
+دقت بیش از ۱۰ کیلومتر در منبع & ۱۵۲۶۰؛ ۸٫۴۹٪ & حذف مکان‌های معلومِ بسیار تقریبی \\
+مشاهدهٔ بدون عکس در بخش دریافت‌شده & ۴۵۴۷۳؛ ۲۵٫۲۹٪ & حذف؛ اتصال ناقص می‌تواند ناشی از دریافت جزئی باشد \\
+سطرهای دارای شناسهٔ عکس مشترک در منبع & ۱۳۷۱؛ ۰٫۷۵٪ & حذف شناسه‌های تصویری مبهم \\
+ابعاد گمشده در عکس‌های منبع & ۱۸؛ ۰٫۰۱٪ & حذف از عکس‌های منتخب \\
+دقت مکانی نامشخص در زیرمجموعه & ۷۶۶؛ ۶۶٫۲۶٪ & حفظ به‌عنوان نامشخص و تحلیل حساسیت در ادامه \\
+تکرار مشاهده‌گر، گونه، روز و نقطه در زیرمجموعه & ۸ سطر اضافه؛ ۰٫۶۹٪ & حفظ دیدارهای احتمالی مجزا و گروه‌بندی مشاهده‌گر \\
+برچسب زیرگونه در زیرمجموعه & ۲۷؛ ۲٫۳۴٪ & تبدیل به گونهٔ والد فعال \\
+ضلع بزرگ‌تر کمتر از ۵۰۰ پیکسل در عکس‌های منتخب & ۳۴؛ ۲٫۳۲٪ & حفظ عکس‌های حداقل ۲۲۴ پیکسلی و ثبت محدودیت اندازه \\
+نسبت ابعاد بیش از سه در عکس‌های منتخب & ۱؛ ۰٫۰۷٪ & بررسی پیش از برش تصویر \\
+مکان، تاریخ یا برچسب گمشده در زیرمجموعه & ۰؛ صفر درصد & تأیید قواعد پذیرش \\
+مختصات خارج از دامنه یا تاریخ آینده و ناخوانا در زیرمجموعه & ۰؛ صفر درصد & موردی در کنترل‌های اجراشده یافت نشد \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+در زیرمجموعهٔ نهایی، شناسهٔ مشاهدهٔ تکراری، شناسهٔ عکس مشترک و اختلاف شناسهٔ مشاهده‌گر عکس با مشاهده، صفر است. کنترل ساختار نمی‌تواند نبود عکس‌های بسیار مشابه را اثبات کند. کیفیت پژوهشی به توافق جامعهٔ کاربران وابسته است و خطای برچسب همچنان ممکن است.
+
+در ۳۹۰ رکورد دارای دقت مکانی معلوم، میانه ۶۴ متر، چارک اول ۱۰ متر، چارک سوم ۱۱۷۶٫۷۵ متر، میانگین ۷۹۱٫۱۶ متر، انحراف معیار ۱۵۸۰٫۵۹ متر و بیشینه ۱۰ هزار متر است. توزیع به‌شدت راست‌چوله است. سهم زیاد مقادیر نامشخص، اعتبار نتیجه‌گیری دربارهٔ مکان دقیق را محدود می‌کند. دقت نامشخص با صفر جایگزین نشده است. خلاصهٔ عددی مختصات و تعداد عکس‌ها نیز در \tech{numeric_summary.csv} موجود است.
+
+\newpart{۴. عدم توازن کلاس‌ها و زمان مشاهده}
+\begin{center}
+\begin{latin}
+\begin{tikzpicture}[x=0.047cm,y=0.37cm,font=\small]
+\draw[gray] (0,0) -- (185,0);
+\foreach \x in {0,50,100,150}{
+  \draw[gray!25] (\x,0) -- (\x,12.6);
+  \node[below] at (\x,0) {\x};
+}
+\fill[mainblue] (0,0.7) rectangle (54,1.3);
+\node[anchor=west] at (188,1) {\textit{Callipepla californica}};
+\fill[mainblue] (0,1.7) rectangle (57,2.3);
+\node[anchor=west] at (188,2) {\textit{Dryocopus pileatus}};
+\fill[mainblue] (0,2.7) rectangle (62,3.3);
+\node[anchor=west] at (188,3) {\textit{Corvus corax}};
+\fill[mainblue] (0,3.7) rectangle (64,4.3);
+\node[anchor=west] at (188,4) {\textit{Corvus brachyrhynchos}};
+\fill[mainblue] (0,4.7) rectangle (66,5.3);
+\node[anchor=west] at (188,5) {\textit{Bombycilla cedrorum}};
+\fill[mainblue] (0,5.7) rectangle (69,6.3);
+\node[anchor=west] at (188,6) {\textit{Colaptes auratus}};
+\fill[mainblue] (0,6.7) rectangle (104,7.3);
+\node[anchor=west] at (188,7) {\textit{Junco hyemalis}};
+\fill[mainblue] (0,7.7) rectangle (109,8.3);
+\node[anchor=west] at (188,8) {\textit{Melospiza melodia}};
+\fill[mainblue] (0,8.7) rectangle (112,9.3);
+\node[anchor=west] at (188,9) {\textit{Turdus migratorius}};
+\fill[mainblue] (0,9.7) rectangle (112,10.3);
+\node[anchor=west] at (188,10) {\textit{Cardinalis cardinalis}};
+\fill[mainblue] (0,10.7) rectangle (173,11.3);
+\node[anchor=west] at (188,11) {\textit{Branta canadensis}};
+\fill[mainblue] (0,11.7) rectangle (174,12.3);
+\node[anchor=west] at (188,12) {\textit{Anas platyrhynchos}};
+\node[below] at (90,-.7) {\rl{تعداد مشاهده}};
+\end{tikzpicture}
+\end{latin}
+\end{center}
+\captext{شکل ۱. فراوانی گونه‌ها در زیرمجموعهٔ منتخب. نام‌های علمی به لاتین و جدا از برچسب فارسی محور نمایش داده شده‌اند.}
+
+تعداد مشاهدات کلاس‌ها از ۵۴ تا ۱۷۴ تغییر می‌کند. نسبت بیشترین به کمترین فراوانی ۳٫۲۲ است و بزرگ‌ترین کلاس ۱۵٫۰۵ درصد مشاهدات را دارد. این زیرمجموعه اختلاف فراوانی ملایمی دارد. در مرحلهٔ مدل‌سازی، میانگین کلان اف‌یک و بازخوانی هر کلاس، همراه با مقایسهٔ دو گروه شش‌تایی بررسی می‌شوند.
+
+\begin{center}
+\begin{latin}
+\begin{tikzpicture}[x=.85cm,y=.0045cm,font=\small]
+\draw[->,gray] (0,0)--(5.7,0);
+\draw[->,gray] (0,0)--(0,780);
+\foreach \y in {0,200,400,600}{\node[left] at (0,\y){\y};\draw[gray!20](0,\y)--(5.4,\y);}
+\foreach \year/\n [count=\i] in {2008/60,2009/75,2010/79,2011/224,2012/718}{
+  \fill[mainblue] (\i-.3,0) rectangle (\i+.3,\n);
+  \node[below] at (\i,0){\year};
+}
+\node at (2.8,-130){\rl{سال میلادی}};
+\node[rotate=90] at (-1.1,400){\rl{تعداد مشاهده}};
+\end{tikzpicture}
+\hspace{.8cm}
+\begin{tikzpicture}[x=.43cm,y=.019cm,font=\small]
+\draw[->,gray](0,0)--(13,0);
+\draw[->,gray](0,0)--(0,180);
+\foreach \y in {0,50,100,150}{\node[left]at(0,\y){\y};\draw[gray!20](0,\y)--(12.5,\y);}
+\foreach \n [count=\i] in {83,63,69,136,125,90,72,66,55,99,131,167}{
+  \fill[mainblue](\i-.35,0)rectangle(\i+.35,\n);
+  \node[below]at(\i,0){\i};
+}
+\node at(6.5,-31){\rl{ماه میلادی}};
+\end{tikzpicture}
+\end{latin}
+\end{center}
+\captext{شکل ۲. تعداد مشاهدات در سال‌ها و ماه‌های مختلف. شمارهٔ ماه‌ها بر اساس تقویم میلادی است.}
+
+پنج سال به‌ترتیب ۶۰، ۷۵، ۷۹، ۲۲۴ و ۷۱۸ مشاهده دارند. سال ۲۰۱۲ حدود ۶۲٫۱ درصد کل را تشکیل می‌دهد. دسامبر با ۱۶۷ مشاهده پرتکرارترین و سپتامبر با ۵۵ مشاهده کم‌تکرارترین ماه است. شدت مشارکت کاربران و روش دریافت داده با فصل درهم‌آمیخته‌اند؛ این شمارش‌ها برای برآورد تغییر فراوانی جمعیت پرندگان کافی نیستند.
+
+\newpart{۵. پراکندگی مکانی و تمرکز مشاهده‌گران}
+\begin{center}
+\begin{latin}
+\begin{tikzpicture}[x=.22cm,y=.135cm,font=\small]
+\draw[gray](-126,24)rectangle(-65,51);
+\foreach \x in {-120,-110,-100,-90,-80,-70}{\node[below]at(\x,24){\x};}
+\foreach \y in {25,30,35,40,45,50}{\node[left]at(-126,\y){\y};}
+\fill[mainblue,opacity=.65] (-80.5,25.5) circle[radius=0.708mm];
+\fill[mainblue,opacity=.65] (-99.5,26.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-98.5,26.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-81.5,27.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-96.5,28.5) circle[radius=0.670mm];
+\fill[mainblue,opacity=.65] (-81.5,28.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-80.5,28.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-98.5,29.5) circle[radius=0.670mm];
+\fill[mainblue,opacity=.65] (-90.5,29.5) circle[radius=0.803mm];
+\fill[mainblue,opacity=.65] (-89.5,29.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-82.5,29.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-81.5,29.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-97.5,30.5) circle[radius=0.708mm];
+\fill[mainblue,opacity=.65] (-91.5,30.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-90.5,30.5) circle[radius=0.708mm];
+\fill[mainblue,opacity=.65] (-89.5,30.5) circle[radius=0.670mm];
+\fill[mainblue,opacity=.65] (-88.5,30.5) circle[radius=0.708mm];
+\fill[mainblue,opacity=.65] (-87.5,30.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-86.5,30.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-85.5,30.5) circle[radius=1.010mm];
+\fill[mainblue,opacity=.65] (-84.5,30.5) circle[radius=0.742mm];
+\fill[mainblue,opacity=.65] (-83.5,30.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-82.5,30.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-81.5,30.5) circle[radius=0.670mm];
+\fill[mainblue,opacity=.65] (-110.5,31.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-109.5,31.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-104.5,31.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-94.5,31.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-85.5,31.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-117.5,32.5) circle[radius=1.083mm];
+\fill[mainblue,opacity=.65] (-116.5,32.5) circle[radius=1.255mm];
+\fill[mainblue,opacity=.65] (-115.5,32.5) circle[radius=0.708mm];
+\fill[mainblue,opacity=.65] (-110.5,32.5) circle[radius=0.670mm];
+\fill[mainblue,opacity=.65] (-97.5,32.5) circle[radius=0.856mm];
+\fill[mainblue,opacity=.65] (-96.5,32.5) circle[radius=0.742mm];
+\fill[mainblue,opacity=.65] (-84.5,32.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-81.5,32.5) circle[radius=0.627mm];
+\fill[mainblue,opacity=.65] (-118.5,33.5) circle[radius=0.881mm];
+\fill[mainblue,opacity=.65] (-117.5,33.5) circle[radius=1.029mm];
+\fill[mainblue,opacity=.65] (-116.5,33.5) circle[radius=0.773mm];
+\fill[mainblue,opacity=.65] (-115.5,33.5) circle[radius=0.803mm];
+\fill[mainblue,opacity=.65] (-111.5,33.5) circle[radius=0.670mm];
+\fill[mainblue,opacity=.65] (-106.5,33.5) circle[radius=0.803mm];
+\fill[mainblue,opacity=.65] (-84.5,33.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-81.5,33.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-119.5,34.5) circle[radius=0.856mm];
+\fill[mainblue,opacity=.65] (-118.5,34.5) circle[radius=1.255mm];
+\fill[mainblue,opacity=.65] (-117.5,34.5) circle[radius=0.627mm];
+\fill[mainblue,opacity=.65] (-116.5,34.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-101.5,34.5) circle[radius=0.670mm];
+\fill[mainblue,opacity=.65] (-98.5,34.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-77.5,34.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-120.5,35.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-119.5,35.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-118.5,35.5) circle[radius=0.708mm];
+\fill[mainblue,opacity=.65] (-117.5,35.5) circle[radius=0.670mm];
+\fill[mainblue,opacity=.65] (-106.5,35.5) circle[radius=0.742mm];
+\fill[mainblue,opacity=.65] (-105.5,35.5) circle[radius=0.803mm];
+\fill[mainblue,opacity=.65] (-100.5,35.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-80.5,35.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-79.5,35.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-122.5,36.5) circle[radius=0.773mm];
+\fill[mainblue,opacity=.65] (-121.5,36.5) circle[radius=0.742mm];
+\fill[mainblue,opacity=.65] (-119.5,36.5) circle[radius=0.670mm];
+\fill[mainblue,opacity=.65] (-118.5,36.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-115.5,36.5) circle[radius=0.773mm];
+\fill[mainblue,opacity=.65] (-111.5,36.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-107.5,36.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-105.5,36.5) circle[radius=0.627mm];
+\fill[mainblue,opacity=.65] (-86.5,36.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-82.5,36.5) circle[radius=0.627mm];
+\fill[mainblue,opacity=.65] (-81.5,36.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-79.5,36.5) circle[radius=0.670mm];
+\fill[mainblue,opacity=.65] (-76.5,36.5) circle[radius=0.742mm];
+\fill[mainblue,opacity=.65] (-122.5,37.5) circle[radius=2.209mm];
+\fill[mainblue,opacity=.65] (-121.5,37.5) circle[radius=1.336mm];
+\fill[mainblue,opacity=.65] (-120.5,37.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-119.5,37.5) circle[radius=0.627mm];
+\fill[mainblue,opacity=.65] (-118.5,37.5) circle[radius=0.670mm];
+\fill[mainblue,opacity=.65] (-112.5,37.5) circle[radius=0.708mm];
+\fill[mainblue,opacity=.65] (-89.5,37.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-77.5,37.5) circle[radius=1.010mm];
+\fill[mainblue,opacity=.65] (-76.5,37.5) circle[radius=0.670mm];
+\fill[mainblue,opacity=.65] (-75.5,37.5) circle[radius=0.803mm];
+\fill[mainblue,opacity=.65] (-123.5,38.5) circle[radius=0.708mm];
+\fill[mainblue,opacity=.65] (-122.5,38.5) circle[radius=1.504mm];
+\fill[mainblue,opacity=.65] (-121.5,38.5) circle[radius=0.856mm];
+\fill[mainblue,opacity=.65] (-120.5,38.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-119.5,38.5) circle[radius=0.627mm];
+\fill[mainblue,opacity=.65] (-109.5,38.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-106.5,38.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-105.5,38.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-98.5,38.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-82.5,38.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-79.5,38.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-78.5,38.5) circle[radius=0.627mm];
+\fill[mainblue,opacity=.65] (-77.5,38.5) circle[radius=1.547mm];
+\fill[mainblue,opacity=.65] (-76.5,38.5) circle[radius=1.493mm];
+\fill[mainblue,opacity=.65] (-75.5,38.5) circle[radius=0.742mm];
+\fill[mainblue,opacity=.65] (-123.5,39.5) circle[radius=0.708mm];
+\fill[mainblue,opacity=.65] (-122.5,39.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-120.5,39.5) circle[radius=0.670mm];
+\fill[mainblue,opacity=.65] (-114.5,39.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-106.5,39.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-105.5,39.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-104.5,39.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-79.5,39.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-77.5,39.5) circle[radius=0.803mm];
+\fill[mainblue,opacity=.65] (-76.5,39.5) circle[radius=1.134mm];
+\fill[mainblue,opacity=.65] (-75.5,39.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-123.5,40.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-111.5,40.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-105.5,40.5) circle[radius=0.670mm];
+\fill[mainblue,opacity=.65] (-104.5,40.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-82.5,40.5) circle[radius=0.627mm];
+\fill[mainblue,opacity=.65] (-81.5,40.5) circle[radius=0.627mm];
+\fill[mainblue,opacity=.65] (-80.5,40.5) circle[radius=0.670mm];
+\fill[mainblue,opacity=.65] (-79.5,40.5) circle[radius=0.708mm];
+\fill[mainblue,opacity=.65] (-78.5,40.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-74.5,40.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-73.5,40.5) circle[radius=1.117mm];
+\fill[mainblue,opacity=.65] (-124.5,41.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-87.5,41.5) circle[radius=0.830mm];
+\fill[mainblue,opacity=.65] (-83.5,41.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-82.5,41.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-81.5,41.5) circle[radius=1.808mm];
+\fill[mainblue,opacity=.65] (-79.5,41.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-72.5,41.5) circle[radius=0.881mm];
+\fill[mainblue,opacity=.65] (-71.5,41.5) circle[radius=0.803mm];
+\fill[mainblue,opacity=.65] (-84.5,42.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-82.5,42.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-81.5,42.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-72.5,42.5) circle[radius=0.627mm];
+\fill[mainblue,opacity=.65] (-71.5,42.5) circle[radius=1.066mm];
+\fill[mainblue,opacity=.65] (-70.5,42.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-124.5,43.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-116.5,43.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-110.5,43.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-98.5,43.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-96.5,43.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-89.5,43.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-80.5,43.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-77.5,43.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-73.5,43.5) circle[radius=0.742mm];
+\fill[mainblue,opacity=.65] (-72.5,43.5) circle[radius=1.066mm];
+\fill[mainblue,opacity=.65] (-70.5,43.5) circle[radius=0.627mm];
+\fill[mainblue,opacity=.65] (-124.5,44.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-123.5,44.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-116.5,44.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-110.5,44.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-103.5,44.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-93.5,44.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-73.5,44.5) circle[radius=1.100mm];
+\fill[mainblue,opacity=.65] (-72.5,44.5) circle[radius=0.627mm];
+\fill[mainblue,opacity=.65] (-71.5,44.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-70.5,44.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-68.5,44.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-123.5,45.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-122.5,45.5) circle[radius=0.670mm];
+\fill[mainblue,opacity=.65] (-117.5,45.5) circle[radius=0.627mm];
+\fill[mainblue,opacity=.65] (-111.5,45.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-93.5,45.5) circle[radius=0.670mm];
+\fill[mainblue,opacity=.65] (-84.5,45.5) circle[radius=0.627mm];
+\fill[mainblue,opacity=.65] (-80.5,45.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-78.5,45.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-75.5,45.5) circle[radius=0.803mm];
+\fill[mainblue,opacity=.65] (-124.5,46.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-122.5,47.5) circle[radius=0.803mm];
+\fill[mainblue,opacity=.65] (-121.5,47.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-123.5,48.5) circle[radius=0.904mm];
+\fill[mainblue,opacity=.65] (-122.5,48.5) circle[radius=0.576mm];
+\fill[mainblue,opacity=.65] (-119.5,48.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-116.5,48.5) circle[radius=0.510mm];
+\fill[mainblue,opacity=.65] (-123.5,49.5) circle[radius=0.803mm];
+\fill[mainblue,opacity=.65] (-97.5,49.5) circle[radius=0.510mm];
+\node at(-95.5,19){\rl{طول جغرافیایی؛ مرکز سلول یک‌درجه‌ای}};
+\node[rotate=90]at(-131,37.5){\rl{عرض جغرافیایی}};
+\end{tikzpicture}
+\end{latin}
+\end{center}
+\captext{شکل ۳. پراکندگی ۱۷۵ سلول مکانیِ دارای مشاهده. اندازهٔ دایره با فراوانی افزایش می‌یابد و هر نقطه، مرکز یک سلول تجمیعی است.}
+
+دو سلول پرتراکم ۱۸٫۸۶ درصد کل مشاهدات را در بر می‌گیرند. سهم ده درصد سلول‌های پرتراکم ۵۸٫۲۲ درصد است. سلول‌های زاویه‌ای مساحت یکسان ندارند و برای تعیین دقیق مرز کشورها مناسب نیستند.
+
+\begin{center}
+\begin{latin}
+\begin{tikzpicture}[x=7.8cm,y=.35cm,font=\small]
+\fill[westcolor] (0.000000,0.6799999999999999) rectangle (0.471264,1.32);
+\fill[centralcolor] (0.471264,0.6799999999999999) rectangle (0.522989,1.32);
+\fill[eastcolor] (0.522989,0.6799999999999999) rectangle (1.000000,1.32);
+\node[anchor=west]at(1.02,1){\textit{Anas platyrhynchos}};
+\fill[westcolor] (0.000000,1.68) rectangle (0.272727,2.32);
+\fill[centralcolor] (0.272727,1.68) rectangle (0.333333,2.32);
+\fill[eastcolor] (0.333333,1.68) rectangle (1.000000,2.32);
+\node[anchor=west]at(1.02,2){\textit{Bombycilla cedrorum}};
+\fill[westcolor] (0.000000,2.68) rectangle (0.364162,3.32);
+\fill[centralcolor] (0.364162,2.68) rectangle (0.416185,3.32);
+\fill[eastcolor] (0.416185,2.68) rectangle (1.000000,3.32);
+\node[anchor=west]at(1.02,3){\textit{Branta canadensis}};
+\fill[westcolor] (0.000000,3.68) rectangle (1.000000,4.32);
+\fill[centralcolor] (1.000000,3.68) rectangle (1.000000,4.32);
+\fill[eastcolor] (1.000000,3.68) rectangle (1.000000,4.32);
+\node[anchor=west]at(1.02,4){\textit{Callipepla californica}};
+\fill[westcolor] (0.000000,4.68) rectangle (0.026786,5.32);
+\fill[centralcolor] (0.026786,4.68) rectangle (0.178571,5.32);
+\fill[eastcolor] (0.178571,4.68) rectangle (1.000000,5.32);
+\node[anchor=west]at(1.02,5){\textit{Cardinalis cardinalis}};
+\fill[westcolor] (0.000000,5.68) rectangle (0.565217,6.32);
+\fill[centralcolor] (0.565217,5.68) rectangle (0.739130,6.32);
+\fill[eastcolor] (0.739130,5.68) rectangle (1.000000,6.32);
+\node[anchor=west]at(1.02,6){\textit{Colaptes auratus}};
+\fill[westcolor] (0.000000,6.68) rectangle (0.515625,7.32);
+\fill[centralcolor] (0.515625,6.68) rectangle (0.625000,7.32);
+\fill[eastcolor] (0.625000,6.68) rectangle (1.000000,7.32);
+\node[anchor=west]at(1.02,7){\textit{Corvus brachyrhynchos}};
+\fill[westcolor] (0.000000,7.68) rectangle (0.903226,8.32);
+\fill[centralcolor] (0.903226,7.68) rectangle (0.983871,8.32);
+\fill[eastcolor] (0.983871,7.68) rectangle (1.000000,8.32);
+\node[anchor=west]at(1.02,8){\textit{Corvus corax}};
+\fill[westcolor] (0.000000,8.68) rectangle (0.192982,9.32);
+\fill[centralcolor] (0.192982,8.68) rectangle (0.192982,9.32);
+\fill[eastcolor] (0.192982,8.68) rectangle (1.000000,9.32);
+\node[anchor=west]at(1.02,9){\textit{Dryocopus pileatus}};
+\fill[westcolor] (0.000000,9.68) rectangle (0.605769,10.32);
+\fill[centralcolor] (0.605769,9.68) rectangle (0.692308,10.32);
+\fill[eastcolor] (0.692308,9.68) rectangle (1.000000,10.32);
+\node[anchor=west]at(1.02,10){\textit{Junco hyemalis}};
+\fill[westcolor] (0.000000,10.68) rectangle (0.522936,11.32);
+\fill[centralcolor] (0.522936,10.68) rectangle (0.522936,11.32);
+\fill[eastcolor] (0.522936,10.68) rectangle (1.000000,11.32);
+\node[anchor=west]at(1.02,11){\textit{Melospiza melodia}};
+\fill[westcolor] (0.000000,11.68) rectangle (0.366071,12.32);
+\fill[centralcolor] (0.366071,11.68) rectangle (0.500000,12.32);
+\fill[eastcolor] (0.500000,11.68) rectangle (1.000000,12.32);
+\node[anchor=west]at(1.02,12){\textit{Turdus migratorius}};
+\foreach \x in {0,.25,.5,.75,1}{\node[below]at(\x,0){\x};}
+\node at(.5,-1){\rl{سهم هر ناحیه در مشاهدات گونه}};
+\fill[westcolor](0,13.2)rectangle(.035,13.7);\node[anchor=west]at(.05,13.45){\rl{غرب}};
+\fill[centralcolor](.28,13.2)rectangle(.315,13.7);\node[anchor=west]at(.33,13.45){\rl{مرکز}};
+\fill[eastcolor](.56,13.2)rectangle(.595,13.7);\node[anchor=west]at(.61,13.45){\rl{شرق}};
+\end{tikzpicture}
+\end{latin}
+\end{center}
+\captext{شکل ۴. سهم سه ناحیهٔ طول جغرافیایی در مشاهدات هر گونه. مرز ناحیه‌ها در طول‌های ۱۱۰ و ۹۵ درجهٔ غربی قرار دارد.}
+
+تفاوت ترکیب منطقه‌ای گونه‌ها نشان می‌دهد مکان با برچسب همراه است. بنابراین مقایسه با مدل فراداده‌محور ضروری است تا میزان اتکا به جغرافیای نمونه‌گیری روشن شود. از میان ۱۲۹ مشاهده‌گر، دو نفر ۳۳٫۷۴ درصد مشاهدات و ده درصد افراد پرتکرار ۵۹ درصد را ثبت کرده‌اند. محدودیت سهم مشاهده‌گر در هر کلاس، تمرکز کل مجموعه را حذف نمی‌کند. تقسیم تصادفی عکس‌ها می‌تواند سبک عکاسی و دیدارهای تکراری را میان بخش‌ها پخش کند.
+
+\newpart{۶. رابطهٔ فصل و گونه و محدودیت تحلیل}
+\begin{center}
+\begin{latin}
+\begin{tikzpicture}[x=.53cm,y=.38cm,font=\small]
+\fill[mainblue!34.66!white] (0,11.5) rectangle (1,12.5);
+\fill[mainblue!24.76!white] (1,11.5) rectangle (2,12.5);
+\fill[mainblue!19.81!white] (2,11.5) rectangle (3,12.5);
+\fill[mainblue!44.56!white] (3,11.5) rectangle (4,12.5);
+\fill[mainblue!42.09!white] (4,11.5) rectangle (5,12.5);
+\fill[mainblue!32.18!white] (5,11.5) rectangle (6,12.5);
+\fill[mainblue!44.56!white] (6,11.5) rectangle (7,12.5);
+\fill[mainblue!27.23!white] (7,11.5) rectangle (8,12.5);
+\fill[mainblue!14.85!white] (8,11.5) rectangle (9,12.5);
+\fill[mainblue!34.66!white] (9,11.5) rectangle (10,12.5);
+\fill[mainblue!51.99!white] (10,11.5) rectangle (11,12.5);
+\fill[mainblue!59.42!white] (11,11.5) rectangle (12,12.5);
+\node[anchor=west]at(12.2,12){\textit{Anas platyrhynchos}};
+\fill[mainblue!13.05!white] (0,10.5) rectangle (1,11.5);
+\fill[mainblue!32.63!white] (1,10.5) rectangle (2,11.5);
+\fill[mainblue!19.58!white] (2,10.5) rectangle (3,11.5);
+\fill[mainblue!52.21!white] (3,10.5) rectangle (4,11.5);
+\fill[mainblue!58.74!white] (4,10.5) rectangle (5,11.5);
+\fill[mainblue!58.74!white] (5,10.5) rectangle (6,11.5);
+\fill[mainblue!6.53!white] (6,10.5) rectangle (7,11.5);
+\fill[mainblue!45.69!white] (7,10.5) rectangle (8,11.5);
+\fill[mainblue!19.58!white] (8,10.5) rectangle (9,11.5);
+\fill[mainblue!32.63!white] (9,10.5) rectangle (10,11.5);
+\fill[mainblue!45.69!white] (10,10.5) rectangle (11,11.5);
+\fill[mainblue!45.69!white] (11,10.5) rectangle (12,11.5);
+\node[anchor=west]at(12.2,11){\textit{Bombycilla cedrorum}};
+\fill[mainblue!29.88!white] (0,9.5) rectangle (1,10.5);
+\fill[mainblue!24.90!white] (1,9.5) rectangle (2,10.5);
+\fill[mainblue!37.35!white] (2,9.5) rectangle (3,10.5);
+\fill[mainblue!77.19!white] (3,9.5) rectangle (4,10.5);
+\fill[mainblue!52.29!white] (4,9.5) rectangle (5,10.5);
+\fill[mainblue!27.39!white] (5,9.5) rectangle (6,10.5);
+\fill[mainblue!27.39!white] (6,9.5) rectangle (7,10.5);
+\fill[mainblue!19.92!white] (7,9.5) rectangle (8,10.5);
+\fill[mainblue!19.92!white] (8,9.5) rectangle (9,10.5);
+\fill[mainblue!27.39!white] (9,9.5) rectangle (10,10.5);
+\fill[mainblue!37.35!white] (10,9.5) rectangle (11,10.5);
+\fill[mainblue!49.80!white] (11,9.5) rectangle (12,10.5);
+\node[anchor=west]at(12.2,10){\textit{Branta canadensis}};
+\fill[mainblue!23.93!white] (0,8.5) rectangle (1,9.5);
+\fill[mainblue!31.91!white] (1,8.5) rectangle (2,9.5);
+\fill[mainblue!0.00!white] (2,8.5) rectangle (3,9.5);
+\fill[mainblue!47.86!white] (3,8.5) rectangle (4,9.5);
+\fill[mainblue!71.79!white] (4,8.5) rectangle (5,9.5);
+\fill[mainblue!47.86!white] (5,8.5) rectangle (6,9.5);
+\fill[mainblue!39.89!white] (6,8.5) rectangle (7,9.5);
+\fill[mainblue!55.84!white] (7,8.5) rectangle (8,9.5);
+\fill[mainblue!47.86!white] (8,8.5) rectangle (9,9.5);
+\fill[mainblue!39.89!white] (9,8.5) rectangle (10,9.5);
+\fill[mainblue!7.98!white] (10,8.5) rectangle (11,9.5);
+\fill[mainblue!15.95!white] (11,8.5) rectangle (12,9.5);
+\node[anchor=west]at(12.2,9){\textit{Callipepla californica}};
+\fill[mainblue!34.62!white] (0,7.5) rectangle (1,8.5);
+\fill[mainblue!15.38!white] (1,7.5) rectangle (2,8.5);
+\fill[mainblue!34.62!white] (2,7.5) rectangle (3,8.5);
+\fill[mainblue!69.23!white] (3,7.5) rectangle (4,8.5);
+\fill[mainblue!57.69!white] (4,7.5) rectangle (5,8.5);
+\fill[mainblue!38.46!white] (5,7.5) rectangle (6,8.5);
+\fill[mainblue!15.38!white] (6,7.5) rectangle (7,8.5);
+\fill[mainblue!11.54!white] (7,7.5) rectangle (8,8.5);
+\fill[mainblue!0.00!white] (8,7.5) rectangle (9,8.5);
+\fill[mainblue!30.77!white] (9,7.5) rectangle (10,8.5);
+\fill[mainblue!23.08!white] (10,7.5) rectangle (11,8.5);
+\fill[mainblue!100.00!white] (11,7.5) rectangle (12,8.5);
+\node[anchor=west]at(12.2,8){\textit{Cardinalis cardinalis}};
+\fill[mainblue!12.49!white] (0,6.5) rectangle (1,7.5);
+\fill[mainblue!43.70!white] (1,6.5) rectangle (2,7.5);
+\fill[mainblue!24.97!white] (2,6.5) rectangle (3,7.5);
+\fill[mainblue!31.22!white] (3,6.5) rectangle (4,7.5);
+\fill[mainblue!37.46!white] (4,6.5) rectangle (5,7.5);
+\fill[mainblue!24.97!white] (5,6.5) rectangle (6,7.5);
+\fill[mainblue!12.49!white] (6,6.5) rectangle (7,7.5);
+\fill[mainblue!12.49!white] (7,6.5) rectangle (8,7.5);
+\fill[mainblue!49.94!white] (8,6.5) rectangle (9,7.5);
+\fill[mainblue!37.46!white] (9,6.5) rectangle (10,7.5);
+\fill[mainblue!87.40!white] (10,6.5) rectangle (11,7.5);
+\fill[mainblue!56.19!white] (11,6.5) rectangle (12,7.5);
+\node[anchor=west]at(12.2,7){\textit{Colaptes auratus}};
+\fill[mainblue!13.46!white] (0,5.5) rectangle (1,6.5);
+\fill[mainblue!20.19!white] (1,5.5) rectangle (2,6.5);
+\fill[mainblue!47.12!white] (2,5.5) rectangle (3,6.5);
+\fill[mainblue!13.46!white] (3,5.5) rectangle (4,6.5);
+\fill[mainblue!20.19!white] (4,5.5) rectangle (5,6.5);
+\fill[mainblue!40.38!white] (5,5.5) rectangle (6,6.5);
+\fill[mainblue!13.46!white] (6,5.5) rectangle (7,6.5);
+\fill[mainblue!20.19!white] (7,5.5) rectangle (8,6.5);
+\fill[mainblue!33.65!white] (8,5.5) rectangle (9,6.5);
+\fill[mainblue!74.04!white] (9,5.5) rectangle (10,6.5);
+\fill[mainblue!47.12!white] (10,5.5) rectangle (11,6.5);
+\fill[mainblue!87.50!white] (11,5.5) rectangle (12,6.5);
+\node[anchor=west]at(12.2,6){\textit{Corvus brachyrhynchos}};
+\fill[mainblue!48.64!white] (0,4.5) rectangle (1,5.5);
+\fill[mainblue!20.84!white] (1,4.5) rectangle (2,5.5);
+\fill[mainblue!13.90!white] (2,4.5) rectangle (3,5.5);
+\fill[mainblue!48.64!white] (3,4.5) rectangle (4,5.5);
+\fill[mainblue!27.79!white] (4,4.5) rectangle (5,5.5);
+\fill[mainblue!34.74!white] (5,4.5) rectangle (6,5.5);
+\fill[mainblue!20.84!white] (6,4.5) rectangle (7,5.5);
+\fill[mainblue!41.69!white] (7,4.5) rectangle (8,5.5);
+\fill[mainblue!27.79!white] (8,4.5) rectangle (9,5.5);
+\fill[mainblue!27.79!white] (9,4.5) rectangle (10,5.5);
+\fill[mainblue!55.58!white] (10,4.5) rectangle (11,5.5);
+\fill[mainblue!62.53!white] (11,4.5) rectangle (12,5.5);
+\node[anchor=west]at(12.2,5){\textit{Corvus corax}};
+\fill[mainblue!22.67!white] (0,3.5) rectangle (1,4.5);
+\fill[mainblue!30.23!white] (1,3.5) rectangle (2,4.5);
+\fill[mainblue!7.56!white] (2,3.5) rectangle (3,4.5);
+\fill[mainblue!75.57!white] (3,3.5) rectangle (4,4.5);
+\fill[mainblue!37.79!white] (4,3.5) rectangle (5,4.5);
+\fill[mainblue!22.67!white] (5,3.5) rectangle (6,4.5);
+\fill[mainblue!7.56!white] (6,3.5) rectangle (7,4.5);
+\fill[mainblue!30.23!white] (7,3.5) rectangle (8,4.5);
+\fill[mainblue!22.67!white] (8,3.5) rectangle (9,4.5);
+\fill[mainblue!52.90!white] (9,3.5) rectangle (10,4.5);
+\fill[mainblue!45.34!white] (10,3.5) rectangle (11,4.5);
+\fill[mainblue!75.57!white] (11,3.5) rectangle (12,4.5);
+\node[anchor=west]at(12.2,4){\textit{Dryocopus pileatus}};
+\fill[mainblue!57.99!white] (0,2.5) rectangle (1,3.5);
+\fill[mainblue!12.43!white] (1,2.5) rectangle (2,3.5);
+\fill[mainblue!24.85!white] (2,2.5) rectangle (3,3.5);
+\fill[mainblue!24.85!white] (3,2.5) rectangle (4,3.5);
+\fill[mainblue!24.85!white] (4,2.5) rectangle (5,3.5);
+\fill[mainblue!28.99!white] (5,2.5) rectangle (6,3.5);
+\fill[mainblue!20.71!white] (6,2.5) rectangle (7,3.5);
+\fill[mainblue!20.71!white] (7,2.5) rectangle (8,3.5);
+\fill[mainblue!20.71!white] (8,2.5) rectangle (9,3.5);
+\fill[mainblue!57.99!white] (9,2.5) rectangle (10,3.5);
+\fill[mainblue!74.56!white] (10,2.5) rectangle (11,3.5);
+\fill[mainblue!62.13!white] (11,2.5) rectangle (12,3.5);
+\node[anchor=west]at(12.2,3){\textit{Junco hyemalis}};
+\fill[mainblue!35.57!white] (0,1.5) rectangle (1,2.5);
+\fill[mainblue!19.76!white] (1,1.5) rectangle (2,2.5);
+\fill[mainblue!23.71!white] (2,1.5) rectangle (3,2.5);
+\fill[mainblue!27.66!white] (3,1.5) rectangle (4,2.5);
+\fill[mainblue!47.42!white] (4,1.5) rectangle (5,2.5);
+\fill[mainblue!39.52!white] (5,1.5) rectangle (6,2.5);
+\fill[mainblue!11.86!white] (6,1.5) rectangle (7,2.5);
+\fill[mainblue!19.76!white] (7,1.5) rectangle (8,2.5);
+\fill[mainblue!23.71!white] (8,1.5) rectangle (9,2.5);
+\fill[mainblue!43.47!white] (9,1.5) rectangle (10,2.5);
+\fill[mainblue!63.23!white] (10,1.5) rectangle (11,2.5);
+\fill[mainblue!75.09!white] (11,1.5) rectangle (12,2.5);
+\node[anchor=west]at(12.2,2){\textit{Melospiza melodia}};
+\fill[mainblue!23.08!white] (0,0.5) rectangle (1,1.5);
+\fill[mainblue!19.23!white] (1,0.5) rectangle (2,1.5);
+\fill[mainblue!30.77!white] (2,0.5) rectangle (3,1.5);
+\fill[mainblue!69.23!white] (3,0.5) rectangle (4,1.5);
+\fill[mainblue!69.23!white] (4,0.5) rectangle (5,1.5);
+\fill[mainblue!23.08!white] (5,0.5) rectangle (6,1.5);
+\fill[mainblue!65.38!white] (6,0.5) rectangle (7,1.5);
+\fill[mainblue!19.23!white] (7,0.5) rectangle (8,1.5);
+\fill[mainblue!3.85!white] (8,0.5) rectangle (9,1.5);
+\fill[mainblue!11.54!white] (9,0.5) rectangle (10,1.5);
+\fill[mainblue!46.15!white] (10,0.5) rectangle (11,1.5);
+\fill[mainblue!50.00!white] (11,0.5) rectangle (12,1.5);
+\node[anchor=west]at(12.2,1){\textit{Turdus migratorius}};
+\foreach \m in {1,...,12}{\node[below]at(\m-.5,.2){\m};}
+\node at(6,-.8){\rl{ماه میلادی}};
+\fill[mainblue!0.0!white] (0.0,14) rectangle (0.65,14.45);
+\fill[mainblue!11.1!white] (0.65,14) rectangle (1.3,14.45);
+\fill[mainblue!22.2!white] (1.3,14) rectangle (1.9500000000000002,14.45);
+\fill[mainblue!33.3!white] (1.9500000000000002,14) rectangle (2.6,14.45);
+\fill[mainblue!44.4!white] (2.6,14) rectangle (3.25,14.45);
+\fill[mainblue!55.6!white] (3.25,14) rectangle (3.9,14.45);
+\fill[mainblue!66.7!white] (3.9000000000000004,14) rectangle (4.550000000000001,14.45);
+\fill[mainblue!77.8!white] (4.55,14) rectangle (5.2,14.45);
+\fill[mainblue!88.9!white] (5.2,14) rectangle (5.8500000000000005,14.45);
+\fill[mainblue!100.0!white] (5.8500000000000005,14) rectangle (6.500000000000001,14.45);
+\node[anchor=east]at(-.2,14.2){0};\node[anchor=west]at(6.7,14.2){0.23};
+\node[anchor=west]at(8,14.2){\rl{سهم ماه در گونه}};
+\end{tikzpicture}
+\end{latin}
+\end{center}
+\captext{شکل ۵. توزیع ماه درون هر گونه. مجموع سهم ماه‌ها برای هر گونه یک است. رنگ پررنگ‌تر، سهم بیشتر آن ماه را نشان می‌دهد.}
+
+توزیع ماه‌ها در گونه‌ها یکسان نیست. جدول‌های گونه در برابر سال و ناحیه نیز همراه گزارش ارائه شده‌اند تا تغییر ترکیب گونه‌ها از تغییر شدت کلی نمونه‌گیری قابل بررسی باشد. داده‌ها تنوع مکانی و زمانی کافی برای طرح پرسش فراداده دارند، اما همین دو عامل می‌توانند میان‌بر باشند. روابط حاضر توصیفی‌اند و برای اثبات بهبود شناسایی یا جداسازی فصل از رفتار مشارکت‌کنندگان کافی نیستند.
+
+\subsection*{دسترسی به اجزای داده}
+تمام مشاهدات منتخب، به‌واسطهٔ قواعد پذیرش، برچسب گونه، مختصات، تاریخ، شناسهٔ مشاهده‌گر و دست‌کم یک رکورد عکس معتبر دارند. این انتخابِ موارد کامل، تصادفی‌بودن مقادیر گمشده در منبع را اثبات نمی‌کند. ممیزی منبع، موارد کنارگذاشته‌شده را جداگانه گزارش می‌کند. در فاز اول فقط ۱۲ فایل عکس دریافت و بازگشایی شده‌اند.
+
+\subsection*{نمونه‌های پرت و اقدام بعدی}
+غیرمعمول‌بودن یک تاریخ، مکان یا تصویر به‌تنهایی دلیل حذف آن نیست. مقادیر نامعتبرِ معلوم بر اساس قواعد صریح کنار گذاشته شده‌اند. تصویر بسیار عریض، عکس‌های کم‌وضوح، مختصات نامطمئن و دیدارهای تکراری باید در آماده‌سازی بررسی شوند. برای مکان، مقایسه با زیرمجموعهٔ دارای دقت معلوم در نظر گرفته شده است. برای تصویر، دریافت و کنترل همهٔ فایل‌ها و تکرارهای محتوایی پیش از برازش مدل لازم خواهد بود.
+
+\subsection*{ویژگی‌های دارای خطر نشت}
+ستون \tech{anomaly_score} از اطلاعات گونه و مکان استفاده می‌کند و می‌تواند هدف را افشا کند. نام و تبار رده‌بندی، شناسهٔ مشاهده و عکس، هویت مشاهده‌گر و درجهٔ کیفیت نیز از ورودی‌های پیش‌بینی کنار گذاشته می‌شوند. ویژگی‌های مورد مطالعه شامل پیکسل تصویر، مکان و فصل‌اند. تمام تبدیل‌ها و توزیع‌های پیشین فقط با آموزش برازش می‌شوند.
+
+\newpart{۷. ممیزی نمونهٔ فایل‌های تصویری}
+برای هر گونه، عکس معتبر با کوچک‌ترین شناسه به‌صورت قطعی انتخاب و از نشانی مستقیم رسمی دریافت شد. هر ۱۲ فایل، تصویر رنگیِ قابل بازشدن بودند و ضلع بزرگ‌تر آن‌ها ۵۰۰ پیکسل بود. قالب فایل‌ها \lr{JPEG} و حالت رنگ \lr{RGB} است. این نمونهٔ کوچک برای تأیید تمام ۱۴۶۷ رکورد یا صحت همهٔ برچسب‌ها کافی نیست. نسبت ابعاد در نمایش حفظ شده است.
+\begin{center}
+\begin{minipage}[t][43mm][t]{.315\textwidth}
+\centering
+\includegraphics[width=42mm,height=26mm,keepaspectratio]{../data/samples/286.jpg}\par
+{\scriptsize\species{Melospiza melodia}\par}
+{\scriptsize\lr{Minette Layne-Worthey}\par}
+{\scriptsize\lr{CC-BY-NC-SA}\quad\href{https://inaturalist-open-data.s3.amazonaws.com/photos/286/medium.jpg}{عکس ۲۸۶}}
+\end{minipage}\hfill
+\begin{minipage}[t][43mm][t]{.315\textwidth}
+\centering
+\includegraphics[width=42mm,height=26mm,keepaspectratio]{../data/samples/345.jpg}\par
+{\scriptsize\species{Bombycilla cedrorum}\par}
+{\scriptsize\lr{Minette Layne-Worthey}\par}
+{\scriptsize\lr{CC-BY-NC-SA}\quad\href{https://inaturalist-open-data.s3.amazonaws.com/photos/345/medium.jpg}{عکس ۳۴۵}}
+\end{minipage}\hfill
+\begin{minipage}[t][43mm][t]{.315\textwidth}
+\centering
+\includegraphics[width=42mm,height=26mm,keepaspectratio]{../data/samples/441.jpg}\par
+{\scriptsize\species{Colaptes auratus}\par}
+{\scriptsize\lr{Minette Layne-Worthey}\par}
+{\scriptsize\lr{CC-BY-NC-SA}\quad\href{https://inaturalist-open-data.s3.amazonaws.com/photos/441/medium.jpg}{عکس ۴۴۱}}
+\end{minipage}\par\medskip
+\begin{minipage}[t][43mm][t]{.315\textwidth}
+\centering
+\includegraphics[width=42mm,height=26mm,keepaspectratio]{../data/samples/596.jpg}\par
+{\scriptsize\species{Callipepla californica}\par}
+{\scriptsize\lr{Ken-ichi Ueda}\par}
+{\scriptsize\lr{CC-BY}\quad\href{https://inaturalist-open-data.s3.amazonaws.com/photos/596/medium.jpg}{عکس ۵۹۶}}
+\end{minipage}\hfill
+\begin{minipage}[t][43mm][t]{.315\textwidth}
+\centering
+\includegraphics[width=42mm,height=26mm,keepaspectratio]{../data/samples/950.jpg}\par
+{\scriptsize\species{Corvus brachyrhynchos}\par}
+{\scriptsize\lr{Anita}\par}
+{\scriptsize\lr{CC-BY-NC}\quad\href{https://inaturalist-open-data.s3.amazonaws.com/photos/950/medium.jpg}{عکس ۹۵۰}}
+\end{minipage}\hfill
+\begin{minipage}[t][43mm][t]{.315\textwidth}
+\centering
+\includegraphics[width=42mm,height=26mm,keepaspectratio]{../data/samples/1050.jpg}\par
+{\scriptsize\species{Cardinalis cardinalis}\par}
+{\scriptsize\lr{Ken-ichi Ueda}\par}
+{\scriptsize\lr{CC-BY}\quad\href{https://inaturalist-open-data.s3.amazonaws.com/photos/1050/medium.jpg}{عکس ۱۰۵۰}}
+\end{minipage}\par\medskip
+\begin{minipage}[t][43mm][t]{.315\textwidth}
+\centering
+\includegraphics[width=42mm,height=26mm,keepaspectratio]{../data/samples/2812.jpg}\par
+{\scriptsize\species{Corvus corax}\par}
+{\scriptsize\lr{flapack}\par}
+{\scriptsize\lr{CC-BY-NC}\quad\href{https://inaturalist-open-data.s3.amazonaws.com/photos/2812/medium.jpg}{عکس ۲۸۱۲}}
+\end{minipage}\hfill
+\begin{minipage}[t][43mm][t]{.315\textwidth}
+\centering
+\includegraphics[width=42mm,height=26mm,keepaspectratio]{../data/samples/3933.jpg}\par
+{\scriptsize\species{Branta canadensis}\par}
+{\scriptsize\lr{drew\_avery}\par}
+{\scriptsize\lr{CC-BY}\quad\href{https://inaturalist-open-data.s3.amazonaws.com/photos/3933/medium.jpg}{عکس ۳۹۳۳}}
+\end{minipage}\hfill
+\begin{minipage}[t][43mm][t]{.315\textwidth}
+\centering
+\includegraphics[width=42mm,height=26mm,keepaspectratio]{../data/samples/12598.jpg}\par
+{\scriptsize\species{Turdus migratorius}\par}
+{\scriptsize\lr{Kelly}\par}
+{\scriptsize\lr{CC-BY-NC}\quad\href{https://inaturalist-open-data.s3.amazonaws.com/photos/12598/medium.jpg}{عکس ۱۲۵۹۸}}
+\end{minipage}\par\medskip
+\begin{minipage}[t][43mm][t]{.315\textwidth}
+\centering
+\includegraphics[width=42mm,height=26mm,keepaspectratio]{../data/samples/12733.jpg}\par
+{\scriptsize\species{Junco hyemalis}\par}
+{\scriptsize\lr{flapack}\par}
+{\scriptsize\lr{CC-BY-NC}\quad\href{https://inaturalist-open-data.s3.amazonaws.com/photos/12733/medium.jpg}{عکس ۱۲۷۳۳}}
+\end{minipage}\hfill
+\begin{minipage}[t][43mm][t]{.315\textwidth}
+\centering
+\includegraphics[width=42mm,height=26mm,keepaspectratio]{../data/samples/23190.jpg}\par
+{\scriptsize\species{Anas platyrhynchos}\par}
+{\scriptsize\lr{Don Loarie}\par}
+{\scriptsize\lr{CC-BY}\quad\href{https://inaturalist-open-data.s3.amazonaws.com/photos/23190/medium.jpg}{عکس ۲۳۱۹۰}}
+\end{minipage}\hfill
+\begin{minipage}[t][43mm][t]{.315\textwidth}
+\centering
+\includegraphics[width=42mm,height=26mm,keepaspectratio]{../data/samples/40643.jpg}\par
+{\scriptsize\species{Dryocopus pileatus}\par}
+{\scriptsize\lr{Emily Heaton}\par}
+{\scriptsize\lr{CC0}\quad\href{https://inaturalist-open-data.s3.amazonaws.com/photos/40643/medium.jpg}{عکس ۴۰۶۴۳}}
+\end{minipage}\par\medskip
+\end{center}
+مجوز هر عکس جداگانه اعمال می‌شود. مجوزهای دارای شرط انتساب به ذکر صاحب اثر نیاز دارند. شرط استفادهٔ غیرتجاری، استفادهٔ تجاری را محدود می‌کند و شرط انتشار مشابه، برای بازنشر آثار اقتباسی اعمال می‌شود. نشانی منبع هر تصویر در پیوند زیر آن آمده است. مشخصات کامل، مجوز و چکیدهٔ فایل در فهرست نمونه و جدول ممیزی ثبت شده‌اند.
+
+\newpart{۸. طرح ارزیابی و نتیجهٔ فاز اول}
+طرح اولیه، بلوک‌های مکانی دودرجه‌ای و گروه‌های مشاهده‌گر را به‌طور کامل تخصیص می‌دهد. آزمون از بلوک‌ها و مشاهده‌گران کنارگذاشته‌شده تشکیل می‌شود. آموزش و اعتبارسنجی در بلوک‌های دیگر و با مشاهده‌گران مجزا قرار دارند. تخصیص‌های ناسازگار کنار گذاشته می‌شوند و عکس‌های یک مشاهده کنار هم می‌مانند. در این فاز، مدل طبقه‌بندی برازش یا ارزیابی نشده است.
+
+\begin{center}
+\small
+\begin{tabular}{r r r r r}
+\toprule
+گونه & آموزش & اعتبارسنجی & آزمون & کنارگذاشته \\
+\midrule
+\species{Anas platyrhynchos} & ۷۷ & ۲۶ & ۲۱ & ۵۰ \\
+\species{Bombycilla cedrorum} & ۲۳ & ۲۳ & ۱۶ & ۴ \\
+\species{Branta canadensis} & ۸۲ & ۲۱ & ۱۷ & ۵۳ \\
+\species{Callipepla californica} & ۲۱ & ۸ & ۱۱ & ۱۴ \\
+\species{Cardinalis cardinalis} & ۵۰ & ۱۹ & ۲۳ & ۲۰ \\
+\species{Colaptes auratus} & ۲۰ & ۱۵ & ۱۵ & ۱۹ \\
+\species{Corvus brachyrhynchos} & ۲۳ & ۱۲ & ۷ & ۲۲ \\
+\species{Corvus corax} & ۲۵ & ۴ & ۱۲ & ۲۱ \\
+\species{Dryocopus pileatus} & ۲۴ & ۱۴ & ۵ & ۱۴ \\
+\species{Junco hyemalis} & ۴۹ & ۱۴ & ۱۸ & ۲۳ \\
+\species{Melospiza melodia} & ۴۹ & ۲۳ & ۱۸ & ۱۹ \\
+\species{Turdus migratorius} & ۴۹ & ۱۵ & ۱۳ & ۳۵ \\
+\midrule
+مجموع & ۴۹۲ & ۱۹۴ & ۱۷۶ & ۲۹۴ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+بذر ۱۹۳ اولین بذر از صفر تا ۱۹۹۹ بود که حداقل تعداد ۲۰، ۳ و ۵ را به‌ترتیب در آموزش، اعتبارسنجی و آزمون برای همهٔ کلاس‌ها تأمین کرد. جست‌وجو فقط با برچسب و شمار نمونه و پیش از مدل‌سازی انجام شد. کمینه‌های حاصل ۲۰، ۴ و ۵ هستند. در یک کلاس با پنج مورد آزمون، بازخوانی با گام‌های ۲۰ واحد درصد تغییر می‌کند و عدم‌قطعیت زیاد خواهد بود.
+
+بلوک‌ها و مشاهده‌گران آزمون با دو بخش دیگر اشتراک ندارند. آموزش و اعتبارسنجی ممکن است بلوک مشترک داشته باشند، اما مشاهده‌گرانشان جدا هستند. وابستگی بلوک‌های مجاور می‌تواند باقی بماند؛ تحلیل حساسیت با حذف نوار مرزی و کنترل تکرارهای تصویری در مرحلهٔ آماده‌سازی لازم است. ادعای تعمیم به بلوک‌های کنارگذاشته‌شدهٔ همین نمونه محدود خواهد بود.
+
+\subsection*{مدل‌های پایه و مقایسه‌های بعدی}
+ابتدا مدل کلاس اکثریت فقط بر پایهٔ برچسب‌های آموزش ساخته می‌شود. سپس رگرسیون لجستیک کوچکِ مبتنی بر فراداده، طبقه‌بند خطی روی بازنمایی ثابت تصویر و ترکیب همان بازنمایی با مختصات و سینوس و کسینوس ماه مقایسه می‌شوند. مقیاس‌بندی با آموزش، تنظیم با اعتبارسنجی و ارزیابی نهایی با آزمون ثابت انجام می‌شود.
+
+معیار اصلی، میانگین کلان اف‌یک است. دقت متوازن، دقت کلی، دقت و بازخوانی هر کلاس و ماتریس درهم‌ریختگی نیز ارائه خواهند شد. مراحل بعد شامل خطا برحسب فراوانی کلاس، نمودار قابلیت اعتماد، کالیبراسیون، عدم‌قطعیتِ بازنمونه‌گیری بلوک‌ها، حذف مکان یا فصل، تحلیل مؤلفه‌های اصلی و یک روش خوشه‌بندی است.
+
+\subsection*{بازتولیدپذیری و مرز نتیجه‌ها}
+فرمان‌های اجرای تحلیل و ممیزی تصویر در راهنما آمده‌اند. نوت‌بوک دارای خروجی، ۱۱ آزمونِ پیش‌تر اجراشده، چکیدهٔ منبع و جدول‌های عددی برای بررسی در دسترس‌اند. پوشهٔ خام باید حفظ شود، زیرا فایل‌های ماهانهٔ منبع ممکن است تغییر کنند.
+
+در پایان فاز اول، پرسش، منبع، زیرمجموعه، ممیزی کیفیت، تحلیل‌های تک‌متغیره و چندمتغیره، خطرهای نشت و تقسیم اولیه مشخص شده‌اند. پاسخ به اینکه فراداده شناسایی را بهتر می‌کند، به آزمایش مدل‌ها در مراحل بعد وابسته است.
+
+\end{document}

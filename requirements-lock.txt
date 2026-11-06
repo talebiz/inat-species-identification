@@ -1,0 +1,12 @@
+# Versions used for the Phase 1 results (Python 3.14).
+duckdb==2.0.0
+pandas==3.1.1
+pyarrow==26.0.1
+numpy==2.5.4
+matplotlib==3.11.2
+PyYAML==6.0.3
+requests==2.34.2
+Pillow==13.0.0
+nbconvert==7.17.2
+nbformat==5.11.1
+pytest==9.2.0

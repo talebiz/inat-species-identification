@@ -1,0 +1,57 @@
+table,check_id,description,n_affected,n_total,pct,severity,proposed_decision
+final_observations,missing_observation_uuid,observation_uuid is missing,0,1156,0.0,warn,Investigate; report only.
+final_observations,missing_observer_id,observer_id is missing,0,1156,0.0,warn,Investigate; report only.
+final_observations,missing_latitude,latitude is missing,0,1156,0.0,info,Keep for image-only experiments; exclude from location-based experiments.
+final_observations,missing_longitude,longitude is missing,0,1156,0.0,info,Keep for image-only experiments; exclude from location-based experiments.
+final_observations,missing_positional_accuracy,positional_accuracy is missing,766,1156,66.26297577854672,info,Keep; treat missing as 'unknown accuracy' and flag it as a feature/filter later.
+final_observations,missing_taxon_id,taxon_id is missing,0,1156,0.0,info,Exclude from labelled data (no species label).
+final_observations,missing_quality_grade,quality_grade is missing,0,1156,0.0,warn,Investigate; report only.
+final_observations,missing_observed_on,observed_on is missing,0,1156,0.0,info,Keep for image-only experiments; exclude from time-based experiments.
+final_observations,missing_anomaly_score,anomaly_score is missing,27,1156,2.3356401384083045,info,"Keep; informational only (an iNaturalist model score), never used as a feature or label."
+final_observations,lat_out_of_range,"latitude outside [-90, 90]",0,1156,0.0,error,Treat coordinates as missing.
+final_observations,lon_out_of_range,"longitude outside [-180, 180]",0,1156,0.0,error,Treat coordinates as missing.
+final_observations,null_island,"coordinates exactly (0, 0)",0,1156,0.0,error,Treat coordinates as missing (typical placeholder).
+final_observations,coords_missing_any,latitude or longitude missing,0,1156,0.0,info,Exclude from location-based experiments only.
+final_observations,accuracy_negative,positional_accuracy < 0,0,1156,0.0,error,Treat accuracy as missing.
+final_observations,accuracy_gt_10km,positional_accuracy > 10 km (coarse location),0,1156,0.0,info,Keep; flag as coarse. Decide a threshold before location experiments.
+final_observations,accuracy_gt_100km,positional_accuracy > 100 km,0,1156,0.0,warn,Treat coordinates as unusable for location features.
+final_observations,date_missing,observed_on missing,0,1156,0.0,info,Exclude from time-based experiments only.
+final_observations,date_unparseable,observed_on present but not a valid date,0,1156,0.0,error,Treat date as missing.
+final_observations,date_in_future,observed_on after the snapshot (2026-10-27),0,1156,0.0,error,Treat date as missing.
+final_observations,date_before_1900,observed_on before 1900-01-01,0,1156,0.0,warn,Treat date as missing (almost certainly an entry error for photographed records).
+final_observations,date_before_2000,observed_on before 2000-01-01 (pre-digital-camera era),0,1156,0.0,info,Keep; flag (scanned old photos are possible).
+final_observations,grade_research,quality_grade = research,1156,1156,100.0,info,Use as the label-quality filter for train/test labels.
+final_observations,grade_needs_id,quality_grade = needs_id,0,1156,0.0,info,Do not use as labels (identification not confirmed).
+final_observations,grade_casual,quality_grade = casual,0,1156,0.0,info,"Do not use as labels (captive/cultivated, missing data, or flagged)."
+final_observations,grade_other,"quality_grade not in {research, needs_id, casual}",0,1156,0.0,error,Investigate.
+final_observations,dup_observation_uuid,rows sharing an observation_uuid with another row,0,1156,0.0,error,Keep one row per uuid (they are the same observation).
+final_observations,dup_same_content,"rows identical to another row on observer, taxon, date and coordinates",8,1156,0.6920415224913494,warn,"Keep (can be several individuals), but never split them across train and test."
+final_observations,taxon_not_in_taxa,taxon_id not found in the taxa table,0,1156,0.0,error,Exclude from labelled data.
+final_observations,taxon_inactive,taxon_id refers to an inactive (merged/split) taxon,0,1156,0.0,warn,Map to the current species when the mapping is unambiguous; otherwise exclude.
+final_observations,taxon_coarser_than_species,"identified only above species level (genus, family, ...)",0,1156,0.0,info,Exclude from species labels.
+final_observations,taxon_finer_than_species,"identified below species (subspecies, variety, ...)",27,1156,2.3356401384083045,info,Roll up to the parent species.
+final_observations,observer_not_in_observers,observer_id not found in the observers table,0,1156,0.0,warn,Keep; observer id is still usable as a grouping key.
+final_photos,missing_photo_uuid,photo_uuid is missing,0,1467,0.0,warn,Investigate; report only.
+final_photos,missing_photo_id,photo_id is missing,0,1467,0.0,warn,Investigate; report only.
+final_photos,missing_observation_uuid,observation_uuid is missing,0,1467,0.0,warn,Investigate; report only.
+final_photos,missing_observer_id,observer_id is missing,0,1467,0.0,warn,Investigate; report only.
+final_photos,missing_extension,extension is missing,0,1467,0.0,warn,Investigate; report only.
+final_photos,missing_license,license is missing,0,1467,0.0,warn,Investigate; report only.
+final_photos,missing_width,width is missing,0,1467,0.0,warn,Investigate; report only.
+final_photos,missing_height,height is missing,0,1467,0.0,warn,Investigate; report only.
+final_photos,missing_position,position is missing,0,1467,0.0,warn,Investigate; report only.
+final_photos,dims_nonpositive,width or height <= 0,0,1467,0.0,error,Exclude photo.
+final_photos,dims_missing,width or height missing,0,1467,0.0,warn,Check the downloaded file; keep only if it decodes.
+final_photos,max_side_lt_500,longest side < 500 px (original is smaller than 'medium'),34,1467,2.3176550783912746,info,Keep; flag (upsampling needed). Revisit if many.
+final_photos,max_side_lt_224,longest side < 224 px (too small for typical CNN input),0,1467,0.0,warn,Exclude from image experiments.
+final_photos,aspect_gt_3,"aspect ratio > 3:1 (panoramas, strips)",1,1467,0.0681663258350375,info,Keep; flag (cropping may cut the subject).
+final_photos,ext_not_image,"extension not in ('jpg', 'jpeg', 'png')",0,1467,0.0,error,Exclude photo.
+final_photos,license_unknown,license missing or not a Creative Commons code,0,1467,0.0,error,Exclude photo (no usable license).
+final_photos,license_nd,"license forbids derivatives (CC-BY-ND, CC-BY-NC-ND)",0,1467,0.0,warn,"Usable for analysis/training; never publish resized, cropped or augmented copies."
+final_photos,license_sa,"license is share-alike (CC-BY-SA, CC-BY-NC-SA)",230,1467,15.678254942058624,info,"If a modified image is published, it must carry the same license."
+final_photos,license_noncommercial,license is non-commercial (NC),844,1467,57.53237900477164,info,"Usable for this academic, non-commercial project; must not be used commercially."
+final_photos,license_requires_attribution,license requires attribution (any CC-BY*),1418,1467,96.65985003408316,info,Keep attribution (observer + license + photo URL) for every image we show or redistribute.
+final_photos,dup_photo_id,rows sharing a photo_id with another row,0,1467,0.0,warn,Investigate: the same photo can be attached to several observations.
+final_photos,dup_position_in_obs,two photos with the same position in one observation,0,1467,0.0,info,Keep; position is only used to pick a 'first' photo.
+final_photos,photo_without_observation,photo whose observation_uuid is not in the observation table,0,1467,0.0,warn,"Exclude (no label, place or date)."
+final_photos,observer_mismatch,photo observer_id differs from its observation's observer_id,0,1467,0.0,warn,Use the observation's observer for grouping.

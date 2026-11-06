@@ -1,0 +1,13 @@
+ok,format,width,height,mode,error,photo_id,species_id,license,source_url,sha256
+True,JPEG,500,281,RGB,,286,9100,CC-BY-NC-SA,https://inaturalist-open-data.s3.amazonaws.com/photos/286/medium.jpg,df7c384f44e92ad0eb3a093d0678280d14f97d638ddff4e57612c40b354487f0
+True,JPEG,500,500,RGB,,345,7428,CC-BY-NC-SA,https://inaturalist-open-data.s3.amazonaws.com/photos/345/medium.jpg,4d571ad65a1c4fd1be247f3d5e113b70d3b67c690ac0cacb8c617b6e397fc191
+True,JPEG,335,500,RGB,,441,18236,CC-BY-NC-SA,https://inaturalist-open-data.s3.amazonaws.com/photos/441/medium.jpg,ef2d86f14fb5f9733dd0bc6d6888b2e3c994b1fdb6b308ba8a7fd0bdaed6f5b5
+True,JPEG,500,500,RGB,,596,1409,CC-BY,https://inaturalist-open-data.s3.amazonaws.com/photos/596/medium.jpg,a64551c66253b8a4ec5a14d48b3e37e4f39897673f511951f605048ec9c6235e
+True,JPEG,433,500,RGB,,950,8021,CC-BY-NC,https://inaturalist-open-data.s3.amazonaws.com/photos/950/medium.jpg,00a0c7fe8fef2f578fa5d49d1cdaddd419d1a1b4b6a5888fde4628a03d73da1f
+True,JPEG,500,500,RGB,,1050,9083,CC-BY,https://inaturalist-open-data.s3.amazonaws.com/photos/1050/medium.jpg,4a1878ae18cbf620961ac49dfbf7aba2558eedabbfd67cd7778732ee40fc7cc6
+True,JPEG,500,281,RGB,,2812,8010,CC-BY-NC,https://inaturalist-open-data.s3.amazonaws.com/photos/2812/medium.jpg,983621a94d92ae0f674107d715723d49a6b7f91165f76f05ac5ce49fd089cbc5
+True,JPEG,500,375,RGB,,3933,7089,CC-BY,https://inaturalist-open-data.s3.amazonaws.com/photos/3933/medium.jpg,79a9cda920eb3bc27c817ef70bf42bf23aae7e067f1f6a248bbc2002f36fba22
+True,JPEG,500,436,RGB,,12598,12727,CC-BY-NC,https://inaturalist-open-data.s3.amazonaws.com/photos/12598/medium.jpg,de3a76dc820d8f2bd151399f9b0e37e84138d06187b631323d27b8277c473603
+True,JPEG,500,375,RGB,,12733,10094,CC-BY-NC,https://inaturalist-open-data.s3.amazonaws.com/photos/12733/medium.jpg,f376dbe973c1239f7222ec1dbebf1fb148bcfb3be02f3e61fe04f83a9c897e04
+True,JPEG,500,376,RGB,,23190,6930,CC-BY,https://inaturalist-open-data.s3.amazonaws.com/photos/23190/medium.jpg,26c1bd8abb2a7b0b3fd15d888c599e5af81cce9f558e6828e165bfb5393125a0
+True,JPEG,500,470,RGB,,40643,17855,CC0,https://inaturalist-open-data.s3.amazonaws.com/photos/40643/medium.jpg,7a6d4c46e4ebc04f2ddcf89d1fe6079470c30f0ff830ef8b6f0310bd4bc70d81

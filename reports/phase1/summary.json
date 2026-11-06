@@ -1,0 +1,47 @@
+{
+  "snapshot": "2026-10-27",
+  "sampling": "first 8000000 compressed bytes of each large table; nonrandom historical convenience slice",
+  "observations": 1156,
+  "photos": 1467,
+  "observers": 129,
+  "species": 12,
+  "source_taxa_in_subset": 19,
+  "date_min": "2008-01-09",
+  "date_max": "2012-12-31",
+  "cells_1degree": 175,
+  "imbalance_max_min": 3.2222222222222223,
+  "largest_class_share": 0.15051903114186851,
+  "observer_concentration": {
+    "n": 129,
+    "gini": 0.6953139669000296,
+    "top1pct_share": 0.3373702422145329,
+    "top10pct_share": 0.5899653979238755,
+    "effective_n": 14.69276101680007
+  },
+  "cell_concentration": {
+    "n": 175,
+    "gini": 0.6595847750865051,
+    "top1pct_share": 0.18858131487889274,
+    "top10pct_share": 0.5821799307958477,
+    "effective_n": 30.784058972586962
+  },
+  "missing_accuracy": 766,
+  "provisional_split_counts": {
+    "train": 492,
+    "unused": 294,
+    "validation": 194,
+    "test": 176
+  },
+  "provisional_min_support": {
+    "train": 20,
+    "validation": 4,
+    "test": 5,
+    "unused": 4
+  },
+  "source_tsv_sha256": {
+    "observations": "fc70d5fa6e2d3b5b31cc19bd6d4689a9369627324b29722bc45f6c467ea4dfef",
+    "photos": "cd3bb7fa3e72c385c71484ed5d4dffddf9279a5b3a30f24013744c8d36748520",
+    "taxa": "6391efe2ef91c18dbe16e48ace75954c55dde6c8ce3f807f60c57578e86a58b2",
+    "observers": "f63160cc73504f0da95f6b1619fb25aa5e2c8b40c7f75f2324098b133b874100"
+  }
+}
