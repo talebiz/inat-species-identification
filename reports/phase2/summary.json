@@ -1,0 +1,15 @@
+{
+  "n_train": 491,
+  "n_observations_decoded": 1156,
+  "n_eligible": 861,
+  "pca_components": 110,
+  "variance_retained": 0.9008706212043762,
+  "two_dimensional_variance": 0.19614273309707642,
+  "chosen_k": 2,
+  "silhouette_mean": 0.11511941105127335,
+  "silhouette_final": 0.11494726687669754,
+  "outlier_distance_q95": 0.7209193706512451,
+  "n_above_q95": 25,
+  "exploration_scope": "eligible training observations only; validation/test assignments saved without scoring",
+  "n_duplicate_excluded": 4
+}

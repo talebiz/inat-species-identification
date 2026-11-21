@@ -59,3 +59,7 @@ Desktop.ini
 .idea/
 .vscode/
 .history/
+
+# Phase 2 local image/weight caches (included only in the offline archive)
+data/images/phase2/
+models/pretrained/

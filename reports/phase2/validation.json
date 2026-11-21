@@ -1,0 +1,14 @@
+{
+  "input_checksums": "passed",
+  "original_split": "passed",
+  "observer_and_test_block_separation": "passed",
+  "embedding_alignment_and_norm": "passed",
+  "training_only_pca_and_scaler": "passed",
+  "saved_transform_and_clusters": "passed",
+  "training_only_examples": "passed",
+  "duplicate_group_separation": "passed",
+  "n_original_observations": 1156,
+  "n_decoded_observations": 1156,
+  "n_train_eligible": 491,
+  "n_duplicate_pairs": 7
+}

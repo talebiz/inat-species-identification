@@ -15,7 +15,7 @@
 - <code dir="ltr">reports/phase1.pdf</code>
 - <code dir="ltr">reports/phase1.tex</code>
 
-تعریف مسئله در <code dir="ltr">PROJECT_CARD.md</code>، جدول‌های ممیزی و خلاصه‌ها در <code dir="ltr">reports/phase1/</code> و نوت‌بوکِ دارای خروجی در <code dir="ltr">notebooks/01_data_understanding.ipynb</code> است. تا این مرحله، ۱۲ فایل عکس، یک نمونه از هر گونه، دریافت و از نظر بازشدن فایل بررسی شده‌اند. دریافت بقیهٔ تصاویر و آموزش مدل به مرحلهٔ مدل‌سازی مربوط است.
+تعریف مسئله در <code dir="ltr">PROJECT_CARD.md</code>، جدول‌های ممیزی و خلاصه‌ها در <code dir="ltr">reports/phase1/</code> و نوت‌بوکِ دارای خروجی در <code dir="ltr">notebooks/01_data_understanding.ipynb</code> است. در فاز اول، ۱۲ فایل عکس، یک نمونه از هر گونه، دریافت و از نظر بازشدن فایل بررسی شده‌اند. دریافت بقیهٔ تصاویر و تحلیل بازنمایی در فاز دوم انجام می‌شود؛ آموزش مدل پیش‌بینی به فاز سوم مربوط است.
 
 ## نصب و اجرای مجدد
 
@@ -42,6 +42,48 @@ jupyter nbconvert --execute --to notebook --inplace notebooks/01_data_understand
 
 در صورت تغییر خروجی ماهانهٔ منبع، بارگذار متوقف می‌شود. پوشهٔ <code dir="ltr">data/raw/phase1_source/</code> را برای بازتولید دقیق همین تحلیل نگه دارید. جزئیات منبع و ساختار فایل‌ها در <code dir="ltr">data/README.md</code> آمده است.
 
+
+## فاز دوم: آماده‌سازی داده و کشف الگو
+
+گزارش فارسی در <code dir="ltr">reports/phase2.pdf</code> و منبع آن در <code dir="ltr">reports/phase2.tex</code> قرار دارد. نوت‌بوکِ دارای خروجی در <code dir="ltr">notebooks/02_preparation_and_patterns.ipynb</code> است.
+
+در این فاز، بردار ۵۱۲بعدی مدل ثابت ResNet-18 با وزن IMAGENET1K_V1 برای تصاویر استخراج و در سطح مشاهده تجمیع می‌شود. PCA با حفظ ۹۰ درصد واریانس و KMeans روی آموزش اجرا می‌شوند. تعداد خوشه با سیلوئت آموزش انتخاب و پایداری با بذر، زیرنمونه، تعداد مؤلفه‌ها و سفیدسازی بررسی می‌شود. رابطهٔ خوشه‌ها با گونه، جنس زیستی، مکان، فصل و مشاهده‌گر فقط پس از برازش تحلیل می‌شود. آزمون در انتخاب‌ها و تحلیل اکتشافی دخالت ندارد.
+
+### اجرای فاز دوم
+
+پایتون ۳٫۱۲ برای این فاز استفاده شده است. محیط مجازی همراه فایل تحویل نیست. فایل قفل فاز دوم مستقل از فایل قفل قدیمی فاز اول نصب شود.
+
+<div dir="ltr" align="left">
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-phase2-lock.txt
+python -m src.phase2
+python -m src.validate_phase2
+python -m src.phase2_report
+python -m src.make_report --phase 2
+jupyter nbconvert --execute --to notebook --inplace notebooks/02_preparation_and_patterns.ipynb
+```
+
+</div>
+
+برای اجرای دوبارهٔ فاز اول، وابستگی‌های اختصاصی آن مانند DuckDB نیز از فایل نیازمندی‌های فاز اول نصب شوند. برای ساخت PDF، موتور XeLaTeX یا Tectonic باید در PATH باشد. اگر PDF را فقط مطالعه می‌کنید، نصب لاتک لازم نیست.
+
+اولین اجرای زنجیره به اینترنت برای عکس‌ها و وزن مدل نیاز دارد. اجراهای بعد، عکس‌های محلی و کش بردارهای منطبق با چکیدهٔ ورودی را استفاده می‌کنند. آرایه‌ها شناسهٔ عکس یا مشاهده را همراه خود دارند. مدل‌های برازش‌شده در <code dir="ltr">models/phase2/</code> ذخیره می‌شوند.
+
+| مسیر | محتوا |
+|---|---|
+| <code dir="ltr">configs/phase2_config.yaml</code> | بذرها، دامنهٔ تعداد خوشه‌ها، آستانه‌ها و تنظیمات اجرا |
+| <code dir="ltr">src/phase2.py</code> | زنجیرهٔ دریافت، ممیزی، ویژگی و تحلیل بدون ناظر |
+| <code dir="ltr">src/validate_phase2.py</code> | کنترل حفظ تقسیم، نشت، هم‌ترازی و برازش روی آموزش |
+| <code dir="ltr">data/images/phase2/</code> | عکس‌های دریافت‌شده با اندازهٔ متوسط |
+| <code dir="ltr">data/processed/phase2/</code> | بردارها، ویژگی‌ها و فهرست هم‌تراز مشاهدات |
+| <code dir="ltr">reports/phase2/</code> | نتایج عددی، کاتالوگ ویژگی، بازبینی و انتساب عکس‌ها |
+| <code dir="ltr">figures/phase2/</code> | شکل‌های کاهش بُعد، خوشه‌بندی و نمونه‌ها |
+
+مقادیر عددی نهایی در <code dir="ltr">reports/phase2/summary.json</code> و نتیجهٔ کنترل‌ها در <code dir="ltr">reports/phase2/validation.json</code> ثبت شده‌اند. جدول <code dir="ltr">photo_attribution.csv</code> انتساب و مجوز عکس‌های دریافت‌شده را نگه می‌دارد؛ برای انتشار هر عکس، مجوز همان سطر رعایت شود.
+
 ## راهنمای پوشه‌ها
 
 | پوشه | کاربرد |
@@ -54,6 +96,6 @@ jupyter nbconvert --execute --to notebook --inplace notebooks/01_data_understand
 | <code dir="ltr">reports/</code> | منبع فارسی گزارش، نسخهٔ پیشین، قلم‌ها و جدول‌های ممیزی |
 | <code dir="ltr">tests/</code> | آزمون‌های صحت کد |
 
-در مراحل بعد، تصاویر منتخب دریافت و تکرارهای محتوایی بررسی می‌شوند. سپس بازنمایی ثابت تصویر، مدل‌های تصویرمحور، فراداده‌محور و ترکیبی، تعمیم مکانی، عملکرد کلاس‌های کم‌نمونه، کالیبراسیون و اثر حذف مکان یا فصل بررسی خواهند شد.
+در فاز دوم، دریافت تصاویر، بررسی تکرار، استخراج بازنمایی ثابت، کاهش بُعد و خوشه‌بندی انجام می‌شود. مدل‌های تصویرمحور، فراداده‌محور و ترکیبی، تعمیم مکانی، عملکرد کلاس‌های کم‌نمونه و کالیبراسیون به فازهای بعد تعلق دارند.
 
 </div>

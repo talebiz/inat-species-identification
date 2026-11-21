@@ -1,0 +1,10 @@
+feature,dimension,use,rationale,missing_policy,fit_scope
+image_embedding,512,image analysis and later image baseline,fixed pretrained visual description,exclude unavailable photos and log failures,frozen ImageNet weights
+mean_photo_embedding,512,observation representation,L2-normalized mean gives one vote per observation,exclude observations without decoded images,no learned aggregation
+latitude_longitude,2,later metadata baseline,geographic range information,invalid required coordinates cause explicit failure,StandardScaler on eligible train only
+month_sin_month_cos,2,later metadata baseline,cyclic season with December adjacent to January,invalid dates cause explicit failure,fixed trigonometric formula then train scaler
+geo_x_geo_y_geo_z,3,optional later spatial representation,spherical coordinate encoding avoids longitude discontinuity,invalid coordinates cause explicit failure,fixed formula then train scaler
+accuracy_missing,1,audit only,unknown precision may reflect observer recording habits,preserve missing precision as unknown,no fitted values
+n_decoded_photos,1,audit only,documents availability and aggregation support,zero decoded means excluded observation,no fitted values
+pca_features,variable,clustering and compression,retain at least 90 percent of training image variance,requires finite embedding,PCA fitted on eligible train only
+centroid_distance,1,outlier audit only,distance to nearest cluster centre ranks unusual training images,no imputation,KMeans fitted on eligible train only

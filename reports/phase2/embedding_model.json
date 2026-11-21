@@ -1,0 +1,13 @@
+{
+  "architecture": "resnet18",
+  "weights": "IMAGENET1K_V1",
+  "weights_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+  "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "output_dimension": 512,
+  "layer": "global average pool before fc",
+  "preprocessing": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)",
+  "exif_transpose": true,
+  "augmentation": false,
+  "device": "cpu",
+  "aggregation": "L2-normalize each photo; mean per observation; L2-normalize mean"
+}

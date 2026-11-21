@@ -1,0 +1,8 @@
+photo_id_a,photo_id_b,observation_a,observation_b,kind,phash_distance,cross_observation
+106180,106181,89e193a5-1165-4729-ac5c-530000ebe6be,b12a0414-af19-49ac-ba8b-51e9948081b8,exact_pixels,0,True
+209657,210197,ac1f3fa4-16cc-46dc-bb1d-1c1fbbb13753,ac1f3fa4-16cc-46dc-bb1d-1c1fbbb13753,phash_candidate,2,False
+209656,210198,ac1f3fa4-16cc-46dc-bb1d-1c1fbbb13753,ac1f3fa4-16cc-46dc-bb1d-1c1fbbb13753,phash_candidate,0,False
+215020,215618,b8d9ac89-8700-4f01-8a9f-a0b974d8fa2e,bf1d7111-8fe7-44f1-8603-e55a3f2b9403,exact_pixels,0,True
+200790,223571,30164ec1-97b7-491f-a1f4-2347a2663f69,1c7df3cf-8ecc-4059-b9f9-64c087b77657,phash_candidate,0,True
+205237,223622,3ccd1c7e-97ae-475b-b368-f9ab72c00ad6,c09be1e1-ee4a-4380-a20a-ffdaaca44ff1,phash_candidate,2,True
+339683,339684,5d0ea488-c1ed-4827-ac0a-a698bed8f505,5d0ea488-c1ed-4827-ac0a-a698bed8f505,exact_pixels,0,False
