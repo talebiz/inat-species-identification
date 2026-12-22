@@ -28,7 +28,8 @@ def build(phase=1):
                        '-halt-on-error', '-file-line-error',
                        f'-output-directory={directory}', source.name]
         for _ in range(2):
-            result = subprocess.run(command, cwd=reports, text=True, capture_output=True)
+            result = subprocess.run(command, cwd=reports, capture_output=True,
+                                    encoding='utf-8', errors='replace')
             if result.returncode:
                 raise RuntimeError('کامپایل گزارش ناموفق بود:\n' + result.stdout[-6000:] + result.stderr[-2000:])
         generated = Path(directory) / f'phase{phase}.pdf'
@@ -43,5 +44,5 @@ def build(phase=1):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument("--phase", type=int, choices=[1, 2], default=1)
+    parser.add_argument("--phase", type=int, choices=[1, 2, 3], default=1)
     build(parser.parse_args().phase)

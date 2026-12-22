@@ -1,0 +1,22 @@
+model,family,parameter,value,validation_macro_f1,selected
+metadata_logistic,logistic,C,0.01,0.030255607720396455,False
+metadata_logistic,logistic,C,0.1,0.03828440558311901,False
+metadata_logistic,logistic,C,1.0,0.03143338143338143,False
+metadata_logistic,logistic,C,10.0,0.027977071763075605,False
+metadata_logistic,logistic,C,100.0,0.07149559028159412,True
+image_logistic,logistic,C,0.01,0.01627906976744186,False
+image_logistic,logistic,C,0.1,0.2581426509997939,False
+image_logistic,logistic,C,1.0,0.5003676093574312,False
+image_logistic,logistic,C,10.0,0.6447777683500612,False
+image_logistic,logistic,C,100.0,0.6591875136378827,True
+fusion_logistic,logistic,C,0.01,0.03163182512409316,False
+fusion_logistic,logistic,C,0.1,0.15049940407842122,False
+fusion_logistic,logistic,C,1.0,0.5330845936060881,False
+fusion_logistic,logistic,C,10.0,0.6450460649473807,False
+fusion_logistic,logistic,C,100.0,0.65864320330628,True
+image_knn,k-nearest neighbors,n_neighbors,1.0,0.5696819288677599,False
+image_knn,k-nearest neighbors,n_neighbors,3.0,0.6355453229482734,False
+image_knn,k-nearest neighbors,n_neighbors,5.0,0.6482907079376804,False
+image_knn,k-nearest neighbors,n_neighbors,9.0,0.6714807333206995,True
+image_knn,k-nearest neighbors,n_neighbors,15.0,0.6567842558160981,False
+majority,prior,,,0.01627906976744186,True

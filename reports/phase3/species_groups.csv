@@ -1,0 +1,13 @@
+species_id,species_name,train_support,frequency_group
+1409,Callipepla californica,21,rare
+6930,Anas platyrhynchos,76,frequent
+7089,Branta canadensis,82,frequent
+7428,Bombycilla cedrorum,23,rare
+8010,Corvus corax,25,rare
+8021,Corvus brachyrhynchos,23,rare
+9083,Cardinalis cardinalis,50,frequent
+9100,Melospiza melodia,49,frequent
+10094,Junco hyemalis,49,frequent
+12727,Turdus migratorius,49,frequent
+17855,Dryocopus pileatus,24,rare
+18236,Colaptes auratus,20,rare

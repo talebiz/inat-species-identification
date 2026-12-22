@@ -1,0 +1,8 @@
+{
+  "configs/phase3_config.yaml": "85db168ecc0cbd12a0a2f8130f146bde224a6932bfeaaf0872cd98a828ee2c8d",
+  "data/processed/phase1/provisional_split.parquet": "987143268520b722774f529176cc6c588cf81f6923716970a73742b8002739a2",
+  "data/processed/phase2/observations.parquet": "4943d744749424e284dea9ebbd4bb29ff75c2a6fde55def75072df2ebcfcd819",
+  "data/processed/phase2/observation_embeddings.npz": "7e5fd18c66721311a45abe2cd92c31f85f508c212ed12a3d1612f57ed3875f72",
+  "data/processed/phase2/photo_manifest.parquet": "cf8563419c86d1c5ec2601655b16c504a0b8471a8fa60099c77a1c42e402a20c",
+  "reports/phase2/embedding_model.json": "59dff2a765bfe3313f15b42abf10be2117f36a74adb356bb50fd35ce21daca41"
+}

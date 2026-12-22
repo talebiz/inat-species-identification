@@ -1,0 +1,23 @@
+{
+  "primary_metric": "macro_f1",
+  "primary_contrast": "fusion_logistic - image_logistic",
+  "primary_result": {
+    "contrast": "fusion_logistic - image_logistic",
+    "point_macro_f1": -0.03753472932772173,
+    "lower_95": -0.09434028580414365,
+    "upper_95": 0.009811418377798245,
+    "n_blocks": 21,
+    "valid_draws": 1844,
+    "requested_draws": 2000
+  },
+  "split_selection": "train fits; validation selects by macro-F1; final test after selection without refit",
+  "largest_test_observer_n": 135,
+  "calibration_bins": 10,
+  "image_dimension": 512,
+  "metadata_features": [
+    "latitude",
+    "longitude",
+    "month_sin",
+    "month_cos"
+  ]
+}

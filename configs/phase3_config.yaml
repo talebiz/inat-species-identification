@@ -1,0 +1,7 @@
+seed: 42
+logistic_c: [0.01, 0.1, 1, 10, 100]
+image_knn_neighbors: [1, 3, 5, 9, 15]
+rare_species_count: 6
+calibration_bins: 10
+bootstrap_replicates: 2000
+examples_per_error_type: 3

@@ -1,0 +1,4 @@
+split,phase1,decoded,eligible,observers,blocks,min_per_class
+train,492,492,491,61,47,20
+validation,194,194,194,14,19,4
+test,176,176,176,12,21,5
